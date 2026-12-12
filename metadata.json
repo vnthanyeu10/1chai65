@@ -1,0 +1,6 @@
+{
+  "name": "1chai65 - Chill Music Player",
+  "description": "Trình phát nhạc Chill trực tuyến & ngoại tuyến tích hợp Phòng Chat và Cờ Caro Online.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
