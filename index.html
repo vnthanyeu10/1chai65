@@ -1886,7 +1886,7 @@
       });
     });
 
-    shareWebBtn.addEventListener('click', async () => {
+    shareWebBtn?.addEventListener('click', async () => {
       const shareData = { title: '1chai65 - Chill Music Player', text: 'Nghe nhạc chill cùng 1chai65!', url: window.location.href };
       if (navigator.share && window.location.protocol.startsWith('http')) {
         try { await navigator.share(shareData); } catch (e) {}
