@@ -3364,5 +3364,20 @@
       bc.postMessage({ kind: "bye", id: myId });
     });
   </script>
+<!-- Nút tải ứng dụng Android trực tiếp -->
+<a id="download-apk-btn" 
+   href="https://github.com" 
+   download="1chai65.apk"
+   style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; padding: 10px 16px; border-radius: 999px; font-family: sans-serif; font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4); display: flex; align-items: center; gap: 6px; transition: transform 0.2s;">
+  <span>📲</span>
+  <span>Tải App Android</span>
+</a>
+
+<script>
+  // Tự động ẩn nút tải nếu người dùng đang mở bên trong App Capacitor Android
+  if (window.Capacitor && window.Capacitor.isNativePlatform()) {
+    document.getElementById('download-apk-btn').style.display = 'none';
+  }
+</script>
 </body>
 </html>
