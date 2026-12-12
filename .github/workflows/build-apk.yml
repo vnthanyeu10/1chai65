@@ -31,7 +31,7 @@ jobs:
           npm install --legacy-peer-deps
           npm run build
 
-      - name: Chuyển đổi sang Android, gắn Icon, nền chờ tối và bật Chạy ngầm
+      - name: Chuyển đổi sang Android, gắn Icon, nền chờ tối có Spinner và bật Chạy ngầm
         run: |
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/splash-screen@6 @capacitor/assets @anuradev/capacitor-background-mode@6 --legacy-peer-deps
           cat << 'EOF' > capacitor.config.json
@@ -42,10 +42,12 @@ jobs:
             "backgroundColor": "#0b111e",
             "plugins": {
               "SplashScreen": {
-                "launchShowDuration": 1200,
+                "launchShowDuration": 1500,
                 "launchAutoHide": true,
                 "backgroundColor": "#0b111e",
-                "showSpinner": false
+                "showSpinner": true,
+                "androidSpinnerStyle": "large",
+                "spinnerColor": "#00f5d4"
               }
             }
           }
