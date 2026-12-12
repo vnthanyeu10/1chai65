@@ -31,7 +31,7 @@ jobs:
           npm install --legacy-peer-deps
           npm run build
 
-      - name: Chuyển đổi sang Android, gắn Icon, Splash Screen và bật Chạy ngầm
+      - name: Chuyển đổi sang Android, gắn Icon, nền chờ tối và bật Chạy ngầm
         run: |
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/splash-screen@6 @capacitor/assets @anuradev/capacitor-background-mode@6 --legacy-peer-deps
           cat << 'EOF' > capacitor.config.json
@@ -39,12 +39,12 @@ jobs:
             "appId": "com.vnthanyeu10.onechai65",
             "appName": "1chai65",
             "webDir": "dist",
+            "backgroundColor": "#0b111e",
             "plugins": {
               "SplashScreen": {
-                "launchShowDuration": 2000,
+                "launchShowDuration": 1200,
                 "launchAutoHide": true,
-                "backgroundColor": "#000000",
-                "androidScaleType": "CENTER_CROP",
+                "backgroundColor": "#0b111e",
                 "showSpinner": false
               }
             }
@@ -54,8 +54,8 @@ jobs:
           npx cap sync android
           mkdir -p assets
           cp icon.png assets/icon.png 2>/dev/null || true
-          cp splash.png assets/splash.png 2>/dev/null || true
           npx capacitor-assets generate --android 2>/dev/null || true
+          rm -f android/app/src/main/res/drawable*/splash.png
 
       - name: Xuất file APK
         run: |
