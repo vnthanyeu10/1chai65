@@ -1501,16 +1501,14 @@
 
       <!-- Góc dưới bên phải -->
       <div class="social-footer">
-        <button class="social-btn" id="shareWebBtn" title="Chia sẻ trang web">
-          <svg class="icon-stroke" style="width:13px;height:13px;" viewBox="0 0 24 24">
-            <circle cx="18" cy="5" r="3"></circle>
-            <circle cx="6" cy="12" r="3"></circle>
-            <circle cx="18" cy="19" r="3"></circle>
-            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-          </svg>
-          <span>Chia sẻ</span>
-        </button>
+             <a class="social-btn" href="https://github.com/vnthanyeu10/1chai65/releases/download/latest/1chai65.apk" download="1chai65.apk" title="Tải ứng dụng Android">
+        <svg class="icon-stroke" style="width:13px;height:13px;" viewBox="0 0 24 24">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Tải App</span>
+      </a>
 
         <a class="social-btn fb" href="https://web.facebook.com/qtksnb" target="_blank" rel="noopener noreferrer">
           <svg class="icon-svg" style="width:13px;height:13px;" viewBox="0 0 24 24">
@@ -3364,20 +3362,6 @@
       bc.postMessage({ kind: "bye", id: myId });
     });
   </script>
-<!-- Nút tải ứng dụng Android trực tiếp -->
-<a id="download-apk-btn" 
-   href="https://github.com" 
-   download="1chai65.apk"
-   style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; padding: 10px 16px; border-radius: 999px; font-family: sans-serif; font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4); display: flex; align-items: center; gap: 6px; transition: transform 0.2s;">
-  <span>📲</span>
-  <span>Tải App Android</span>
-</a>
 
-<script>
-  // Tự động ẩn nút tải nếu người dùng đang mở bên trong App Capacitor Android
-  if (window.Capacitor && window.Capacitor.isNativePlatform()) {
-    document.getElementById('download-apk-btn').style.display = 'none';
-  }
-</script>
 </body>
 </html>
