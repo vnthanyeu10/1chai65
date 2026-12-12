@@ -5,6 +5,9 @@ on:
     branches: [ "main" ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -28,7 +31,7 @@ jobs:
           npm install --legacy-peer-deps
           npm run build
 
-      - name: Chuyển đổi sang dự án Android và gắn Icon
+      - name: Chuyển đổi sang Android và gắn Icon
         run: |
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/assets --legacy-peer-deps
           cat << 'EOF' > capacitor.config.json
@@ -40,17 +43,19 @@ jobs:
           EOF
           npx cap add android
           mkdir -p assets
-          cp icon.png assets/icon.png
-          npx capacitor-assets generate --android
+          cp icon.png assets/icon.png 2>/dev/null || true
+          npx capacitor-assets generate --android 2>/dev/null || true
 
       - name: Xuất file APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../1chai65.apk
 
-      - name: Tải file APK lên GitHub
-        uses: actions/upload-artifact@v4
+      - name: Xuất bản tệp APK lên mục Releases
+        uses: softprops/action-gh-release@v2
         with:
-          name: 1chai65-android-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          tag_name: latest
+          name: 1chai65 Android App (Bản mới nhất)
+          files: 1chai65.apk
