@@ -28,9 +28,9 @@ jobs:
           npm install --legacy-peer-deps
           npm run build
 
-      - name: Chuyển đổi sang dự án Android
+      - name: Chuyển đổi sang dự án Android và gắn Icon
         run: |
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 --legacy-peer-deps
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/assets --legacy-peer-deps
           cat << 'EOF' > capacitor.config.json
           {
             "appId": "com.vnthanyeu10.onechai65",
@@ -39,6 +39,9 @@ jobs:
           }
           EOF
           npx cap add android
+          mkdir -p assets
+          cp icon.png assets/icon.png
+          npx capacitor-assets generate --android
 
       - name: Xuất file APK
         run: |
