@@ -31,9 +31,9 @@ jobs:
           npm install --legacy-peer-deps
           npm run build
 
-      - name: Chuyển đổi sang Android, gắn Icon, nền chờ tối có Spinner và bật Chạy ngầm
+      - name: Chuyển đổi sang Android, gắn Icon và nền chờ có Spinner
         run: |
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/splash-screen@6 @capacitor/assets @anuradev/capacitor-background-mode@6 --legacy-peer-deps
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/splash-screen@6 @capacitor/assets --legacy-peer-deps
           cat << 'EOF' > capacitor.config.json
           {
             "appId": "com.vnthanyeu10.onechai65",
@@ -57,7 +57,6 @@ jobs:
           mkdir -p assets
           cp icon.png assets/icon.png 2>/dev/null || true
           npx capacitor-assets generate --android 2>/dev/null || true
-          rm -f android/app/src/main/res/drawable*/splash.png
 
       - name: Xuất file APK
         run: |
