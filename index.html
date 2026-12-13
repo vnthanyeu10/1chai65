@@ -1144,9 +1144,13 @@
         onlineUsers[incomingUser.id] = { ...incomingUser, lastSeen: incomingUser.lastSeen || Date.now() };
       }
       const now = Date.now();
-      Object.keys(onlineUsers).forEach(uid => {
-        if (uid !== myId && now - (onlineUsers[uid].lastSeen || 0) > 25000) delete onlineUsers[uid];
-      });
+      // Firebase presence is authoritative across devices. Do not compare
+      // client clocks: PC and phone clocks can differ and hide real users.
+      if (!useFirebase) {
+        Object.keys(onlineUsers).forEach(uid => {
+          if (uid !== myId && now - (onlineUsers[uid].lastSeen || 0) > 25000) delete onlineUsers[uid];
+        });
+      }
       if (!onlineUsers[myId]) onlineUsers[myId] = { ...myUser, lastSeen: now };
     }
 
@@ -1155,32 +1159,35 @@
   try {
     const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
     db = app.database();
-                   if (firebase.auth) {
-      const isAppWebView = /wv|Android.*Version\/[\d.]+/i.test(navigator.userAgent) || window.Capacitor !== undefined;
-      const authReady = isAppWebView
-        ? firebase.auth().signInAnonymously()
-        : firebase.auth().setPersistence(firebase.auth.Auth.Persistence.NONE).then(() => firebase.auth().signInAnonymously());
-
-      authReady.then((cred) => {
-        if (cred && cred.user) {
+               if (firebase.auth) {
+      firebase.auth().onAuthStateChanged((user) => {
+        if (user) {
           if (typeof onlineUsers !== "undefined" && onlineUsers[myId]) {
             delete onlineUsers[myId];
           }
-          myId = cred.user.uid;
+          myId = user.uid;
           myUser.id = myId;
           sessionStorage.setItem("meebo_uid", myId);
           if (typeof onlineUsers !== "undefined") {
             onlineUsers[myId] = { ...myUser, lastSeen: Date.now() };
           }
+          // Only enable cross-device writes after Firebase authentication.
+          useFirebase = true;
           if (typeof startFirebaseSync === "function") startFirebaseSync();
+          renderUsers();
+        } else {
+          useFirebase = false;
+          firebase.auth().signInAnonymously().catch((err) => {
+            console.warn("Firebase Auth error:", err);
+            useFirebase = false;
+          });
         }
-      }).catch((err) => {
-        console.warn("Firebase Auth fallback:", err);
       });
+    } else {
+      // Realtime Database without Firebase Auth (legacy configuration).
+      useFirebase = true;
+      if (typeof startFirebaseSync === "function") startFirebaseSync();
     }
-
-
-    useFirebase = true;
   } catch (e) {
     console.warn("Firebase fallback:", e);
   }
@@ -2155,8 +2162,7 @@
       myUser.lastSeen = Date.now();
       syncPresenceStore(myUser);
       renderUsers();
-       if (useFirebase && db && window._fbSyncStarted) db.ref("meebo_presence/" + myId).set(myUser).catch(() => {});
-
+      if (useFirebase && db) db.ref("meebo_presence/" + myId).set(myUser).catch(() => {});
       bc.postMessage({ kind: "presence", user: myUser });
     };
 
@@ -2285,40 +2291,17 @@
             .replace(/\{me\}/g, () => myUser.name)
             .replace(/\{song\}/g, songName() || "bài này");
         }
-        
-          async function say(bot, room, text, opts) {
-  opts = opts || {};
-  await sleep(Math.min(4200, 500 + text.length * 55 + rnd(0, 700)));
-  if (kickedIds.has(bot.id) || mutedIds.has(bot.id)) return;
-  const data = {
-    id: uid() + "_" + bot.id,
-    type: opts.pm ? "pm" : "text",
-    senderId: bot.id,
-    senderName: bot.name,
-    room: room,
-    text: text,
-    color: bot.color,
-    bold: false,
-    italic: false,
-    underline: false,
-    ts: Date.now()
-  };
-  if (opts.pm) {
-    data.toId = myId;
-    data.toName = myUser.name;
-    deliver(room, data, opts.tone || null);
-    return;
-  }
-  if (useFirebase && db) {
-    const isBot = (id) => typeof BOT_IDS !== "undefined" && BOT_IDS.has(id);
-    const realIds = Object.keys(onlineUsers).filter(id => id && !isBot(id)).sort();
-    if (realIds.length > 0 && realIds[0] !== myId) return;
-    db.ref("meebo_rooms/" + room + "/messages").push(data).catch(() => {});
-  } else {
-    deliver(room, data, opts.tone || null);
-  }
-}
-
+        async function say(bot, room, text, opts) {
+          opts = opts || {};
+          await sleep(Math.min(4200, 500 + text.length * 55 + rnd(0, 700)));
+          if (kickedIds.has(bot.id) || mutedIds.has(bot.id)) return;
+          const data = {
+            id: uid() + "_" + bot.id, type: opts.pm ? "pm" : "text", senderId: bot.id, senderName: bot.name, role: "user",
+            text, color: bot.color, bold: false, italic: false, underline: false, ts: Date.now()
+          };
+          if (opts.pm) { data.toId = myId; data.toName = myUser.name; }
+          deliver(room, data, opts.tone || null);
+        }
         function randomRoom() {
           if (Math.random() < 0.75) return currentRoom;
           return pick(Object.keys(ROOMS));
