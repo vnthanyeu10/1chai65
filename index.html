@@ -1155,25 +1155,25 @@
   try {
     const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
     db = app.database();
-           if (firebase.auth) {
-      firebase.auth().setPersistence(firebase.auth.Auth.Persistence.NONE)
-        .then(() => firebase.auth().signInAnonymously())
-        .then((cred) => {
-          if (cred && cred.user) {
-            if (typeof onlineUsers !== "undefined" && onlineUsers[myId]) {
-              delete onlineUsers[myId];
-            }
-            myId = cred.user.uid;
-            myUser.id = myId;
-            sessionStorage.setItem("meebo_uid", myId);
-            if (typeof onlineUsers !== "undefined") {
-              onlineUsers[myId] = { ...myUser, lastSeen: Date.now() };
-                        if (typeof startFirebaseSync === "function") startFirebaseSync();
-}
+               if (firebase.auth) {
+      firebase.auth().onAuthStateChanged((user) => {
+        if (user) {
+          if (typeof onlineUsers !== "undefined" && onlineUsers[myId]) {
+            delete onlineUsers[myId];
           }
-        }).catch((err) => {
-          console.warn("Firebase Auth fallback:", err);
-        });
+          myId = user.uid;
+          myUser.id = myId;
+          sessionStorage.setItem("meebo_uid", myId);
+          if (typeof onlineUsers !== "undefined") {
+            onlineUsers[myId] = { ...myUser, lastSeen: Date.now() };
+          }
+          if (typeof startFirebaseSync === "function") startFirebaseSync();
+        } else {
+          firebase.auth().signInAnonymously().catch((err) => {
+            console.warn("Firebase Auth fallback:", err);
+          });
+        }
+      });
     }
 
 
