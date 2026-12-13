@@ -1113,14 +1113,14 @@
     const ROOMS = { "tra-chanh": "Quán Trà Chanh", "chill-music": "Chill & Nghe Nhạc", "yahoo-360": "Blog Yahoo! 360°" };
     const EMOJIS = ["😊","😂","🤣","😍","😎","😭","😡","😱","👍","❤️","🔥","🎉","🎧","🎵","🍋","☕","✨","😜","🤔","😴","👏","🙌","💯","💔"];
 
-    let myId = localStorage.getItem("meebo_uid") || ("u_" + Math.random().toString(36).substring(2, 9));
-    localStorage.setItem("meebo_uid", myId);
+    let myId = sessionStorage.getItem("meebo_uid") || ("u_" + Math.random().toString(36).substring(2, 9));
+    sessionStorage.setItem("meebo_uid", myId);
 
     let myUser = {
       id: myId,
-      name: localStorage.getItem("meebo_nick") || ("Khách_" + Math.floor(100 + Math.random() * 899)),
-      status: localStorage.getItem("meebo_status") || "Đang chill cùng nhạc...",
-      avatar: localStorage.getItem("meebo_avatar") || "🎧",
+      name: sessionStorage.getItem("meebo_nick") || ("Khách_" + Math.floor(100 + Math.random() * 899)),
+      status: sessionStorage.getItem("meebo_status") || "Đang chill cùng nhạc...",
+      avatar: sessionStorage.getItem("meebo_avatar") || "🎧",
       role: "user",
       muted: false,
       lastSeen: Date.now()
@@ -1155,23 +1155,26 @@
   try {
     const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
     db = app.database();
-        if (firebase.auth) {
-      firebase.auth().signInAnonymously().then((cred) => {
-        if (cred && cred.user) {
-          if (typeof onlineUsers !== "undefined" && onlineUsers[myId]) {
-            delete onlineUsers[myId];
+           if (firebase.auth) {
+      firebase.auth().setPersistence(firebase.auth.Auth.Persistence.NONE)
+        .then(() => firebase.auth().signInAnonymously())
+        .then((cred) => {
+          if (cred && cred.user) {
+            if (typeof onlineUsers !== "undefined" && onlineUsers[myId]) {
+              delete onlineUsers[myId];
+            }
+            myId = cred.user.uid;
+            myUser.id = myId;
+            sessionStorage.setItem("meebo_uid", myId);
+            if (typeof onlineUsers !== "undefined") {
+              onlineUsers[myId] = { ...myUser, lastSeen: Date.now() };
+            }
           }
-          myId = cred.user.uid;
-          myUser.id = myId;
-          localStorage.setItem("meebo_uid", myId);
-          if (typeof onlineUsers !== "undefined") {
-            onlineUsers[myId] = { ...myUser, lastSeen: Date.now() };
-          }
-        }
-      }).catch((err) => {
-        console.warn("Firebase Auth fallback:", err);
-      });
+        }).catch((err) => {
+          console.warn("Firebase Auth fallback:", err);
+        });
     }
+
 
     useFirebase = true;
   } catch (e) {
@@ -1556,9 +1559,9 @@
     myUser.status = document.getElementById("inpStatus").value.trim();
 
       myUser.avatar = document.getElementById("inpAvatar").value;
-      localStorage.setItem("meebo_nick", myUser.name);
-      localStorage.setItem("meebo_status", myUser.status);
-      localStorage.setItem("meebo_avatar", myUser.avatar);
+      sessionStorage.setItem("meebo_nick", myUser.name);
+      sessionStorage.setItem("meebo_status", myUser.status);
+      sessionStorage.setItem("meebo_avatar", myUser.avatar);
       onlineUsers[myId] = { ...myUser };
       renderUsers();
       broadcastEvent({ kind: "presence", user: myUser });
