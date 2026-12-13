@@ -1113,7 +1113,7 @@
     const ROOMS = { "tra-chanh": "Quán Trà Chanh", "chill-music": "Chill & Nghe Nhạc", "yahoo-360": "Blog Yahoo! 360°" };
     const EMOJIS = ["😊","😂","🤣","😍","😎","😭","😡","😱","👍","❤️","🔥","🎉","🎧","🎵","🍋","☕","✨","😜","🤔","😴","👏","🙌","💯","💔"];
 
-    const myId = localStorage.getItem("meebo_uid") || ("u_" + Math.random().toString(36).substring(2, 9));
+    let myId = localStorage.getItem("meebo_uid") || ("u_" + Math.random().toString(36).substring(2, 9));
     localStorage.setItem("meebo_uid", myId);
 
     let myUser = {
@@ -1155,11 +1155,24 @@
   try {
     const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
     db = app.database();
-    if (firebase.auth) {
-      firebase.auth().signInAnonymously().catch((err) => {
+        if (firebase.auth) {
+      firebase.auth().signInAnonymously().then((cred) => {
+        if (cred && cred.user) {
+          if (typeof onlineUsers !== "undefined" && onlineUsers[myId]) {
+            delete onlineUsers[myId];
+          }
+          myId = cred.user.uid;
+          myUser.id = myId;
+          localStorage.setItem("meebo_uid", myId);
+          if (typeof onlineUsers !== "undefined") {
+            onlineUsers[myId] = { ...myUser, lastSeen: Date.now() };
+          }
+        }
+      }).catch((err) => {
         console.warn("Firebase Auth fallback:", err);
       });
     }
+
     useFirebase = true;
   } catch (e) {
     console.warn("Firebase fallback:", e);
