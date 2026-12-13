@@ -26,10 +26,11 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Cài thư viện và đóng gói Web
+            - name: Cài thư viện và đóng gói Web
         run: |
           npm install --legacy-peer-deps
           npm run build
+          cp index.html dist/index.html
 
       - name: Chuyển đổi sang Android, gắn Icon và nền chờ có Spinner
         run: |
