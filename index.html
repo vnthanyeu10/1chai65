@@ -1168,7 +1168,8 @@
             sessionStorage.setItem("meebo_uid", myId);
             if (typeof onlineUsers !== "undefined") {
               onlineUsers[myId] = { ...myUser, lastSeen: Date.now() };
-            }
+                        if (typeof startFirebaseSync === "function") startFirebaseSync();
+}
           }
         }).catch((err) => {
           console.warn("Firebase Auth fallback:", err);
@@ -2155,10 +2156,13 @@
       bc.postMessage({ kind: "presence", user: myUser });
     };
 
-    if (useFirebase && db) {
-      const presRef = db.ref("meebo_presence/" + myId);
-      presRef.set(myUser).catch(() => {});
-      presRef.onDisconnect().remove().catch(() => {});
+    function startFirebaseSync() {
+  if (!useFirebase || !db || window._fbSyncStarted) return;
+  window._fbSyncStarted = true;
+  const presRef = db.ref("meebo_presence/" + myId);
+  presRef.set(myUser).catch(() => {});
+  presRef.onDisconnect().remove().catch(() => {});
+
 
       db.ref("meebo_presence").on("value", snap => {
         onlineUsers = snap.val() || {};
