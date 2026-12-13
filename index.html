@@ -1155,24 +1155,27 @@
   try {
     const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
     db = app.database();
-               if (firebase.auth) {
-      firebase.auth().onAuthStateChanged((user) => {
-        if (user) {
+                   if (firebase.auth) {
+      const isAppWebView = /wv|Android.*Version\/[\d.]+/i.test(navigator.userAgent) || window.Capacitor !== undefined;
+      const authReady = isAppWebView
+        ? firebase.auth().signInAnonymously()
+        : firebase.auth().setPersistence(firebase.auth.Auth.Persistence.NONE).then(() => firebase.auth().signInAnonymously());
+
+      authReady.then((cred) => {
+        if (cred && cred.user) {
           if (typeof onlineUsers !== "undefined" && onlineUsers[myId]) {
             delete onlineUsers[myId];
           }
-          myId = user.uid;
+          myId = cred.user.uid;
           myUser.id = myId;
           sessionStorage.setItem("meebo_uid", myId);
           if (typeof onlineUsers !== "undefined") {
             onlineUsers[myId] = { ...myUser, lastSeen: Date.now() };
           }
           if (typeof startFirebaseSync === "function") startFirebaseSync();
-        } else {
-          firebase.auth().signInAnonymously().catch((err) => {
-            console.warn("Firebase Auth fallback:", err);
-          });
         }
+      }).catch((err) => {
+        console.warn("Firebase Auth fallback:", err);
       });
     }
 
@@ -2152,7 +2155,8 @@
       myUser.lastSeen = Date.now();
       syncPresenceStore(myUser);
       renderUsers();
-      if (useFirebase && db) db.ref("meebo_presence/" + myId).set(myUser).catch(() => {});
+       if (useFirebase && db && window._fbSyncStarted) db.ref("meebo_presence/" + myId).set(myUser).catch(() => {});
+
       bc.postMessage({ kind: "presence", user: myUser });
     };
 
