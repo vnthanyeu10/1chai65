@@ -11,1227 +11,39 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b111e' stroke='%23ff2e88' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%2300f5d4'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%230b111e'/%3E%3C/svg%3E" />
   <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%221chai65%20-%20Chill%20Music%20Player%22%2C%22short_name%22%3A%221chai65%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b111e%22%2C%22theme_color%22%3A%22%23ff2e88%22%7D" />
-  <style>
-    :root {
-      --neon-pink: #ff2e88;
-      --neon-cyan: #00f5d4;
-      --neon-purple: #9d4edd;
-      --bg-dark: #0b111e;
-      --card-bg: rgba(25, 32, 48, 0.76);
-      --text-main: #ffffff;
-      --text-muted: #94a3b8;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-    }
-
-    body {
-      min-height: 100vh;
-      min-height: 100dvh;
-      background: radial-gradient(circle at 20% 30%, #241838 0%, #0b111e 60%, #070b14 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      color: var(--text-main);
-      overflow-x: hidden;
-      padding: clamp(10px, 2vh, 24px) clamp(10px, 2vw, 24px);
-      padding-left: max(clamp(10px, 2vw, 24px), env(safe-area-inset-left));
-      padding-right: max(clamp(10px, 2vw, 24px), env(safe-area-inset-right));
-      padding-bottom: max(clamp(10px, 2vh, 24px), env(safe-area-inset-bottom));
-    }
-
-    .player-container {
-      width: 100%;
-      max-width: min(980px, 100%);
-      background: var(--card-bg);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 28px;
-      display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      padding: clamp(18px, 3vh, 34px) clamp(18px, 2.6vw, 34px);
-      gap: clamp(18px, 2.6vw, 34px);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
-    }
-
-    /* Cột trái */
-    .left-panel {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      min-width: 0;
-    }
-
-    .top-bar {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .top-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      width: 100%;
-      justify-content: center;
-    }
-
-    .upload-btn {
-      background: rgba(255, 46, 136, 0.14);
-      border: 1px solid rgba(255, 46, 136, 0.45);
-      color: #ff85b8;
-      padding: 6px 11px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .upload-btn:hover {
-      background: var(--neon-pink);
-      color: #fff;
-      box-shadow: 0 0 14px rgba(255, 46, 136, 0.55);
-    }
-
-    .upload-btn.secondary {
-      background: rgba(0, 245, 212, 0.1);
-      border-color: rgba(0, 245, 212, 0.35);
-      color: #67e8f9;
-    }
-
-    .upload-btn.secondary:hover {
-      background: #0891b2;
-      color: #fff;
-      box-shadow: 0 0 14px rgba(0, 245, 212, 0.45);
-    }
-
-    .upload-btn.game-btn {
-      background: rgba(157, 78, 221, 0.16);
-      border-color: rgba(157, 78, 221, 0.45);
-      color: #d8b4fe;
-    }
-
-    .upload-btn.game-btn:hover,
-    .upload-btn.game-btn.active {
-      background: var(--neon-purple);
-      border-color: #c084fc;
-      color: #fff;
-      box-shadow: 0 0 14px rgba(157, 78, 221, 0.55);
-    }
-
-    .upload-btn.active {
-      background: var(--neon-pink);
-      border-color: var(--neon-pink);
-      color: #fff;
-      box-shadow: 0 0 14px rgba(255, 46, 136, 0.55);
-    }
-
-    .upload-btn.secondary.active {
-      background: #0891b2;
-      border-color: #00f5d4;
-      box-shadow: 0 0 14px rgba(0, 245, 212, 0.5);
-    }
-
-    .upload-btn.danger {
-      background: rgba(239, 68, 68, 0.12);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-    }
-
-    .upload-btn.danger:hover {
-      background: #dc2626;
-      color: #fff;
-      box-shadow: 0 0 14px rgba(239, 68, 68, 0.5);
-    }
-
-    .upload-btn[hidden] {
-      display: none;
-    }
-
-    /* Đĩa nhạc + Sóng nhạc vòng tròn */
-    .vinyl-wrapper {
-      position: relative;
-      width: clamp(170px, 34vh, 245px);
-      height: auto;
-      aspect-ratio: 1 / 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 8px 0;
-    }
-
-    #circleWaveCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .vinyl-disc {
-      width: 66%;
-      height: auto;
-      aspect-ratio: 1 / 1;
-      border-radius: 50%;
-      background: repeating-radial-gradient(
-        #111 0,
-        #111 3px,
-        #1e1e24 4px,
-        #111 6px
-      );
-      border: 3px solid #2c3142;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
-      animation: spin 12s linear infinite;
-      animation-play-state: paused;
-      z-index: 2;
-      transition: transform 0.08s ease-out;
-    }
-
-    .vinyl-disc.playing {
-      animation-play-state: running;
-    }
-
-    .vinyl-center {
-      width: 35%;
-      height: auto;
-      aspect-ratio: 1 / 1;
-      border-radius: 50%;
-      background: radial-gradient(circle, #38bdf8 0%, #0284c7 65%, #0f172a 100%);
-      border: clamp(3px, 0.6vw, 5px) solid #0f172a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .vinyl-hole {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: #0b111e;
-    }
-
-    @keyframes spin {
-      100% { transform: rotate(360deg); }
-    }
-
-    /* Thông tin bài hát */
-    .song-info {
-      text-align: center;
-      margin-top: 2px;
-      width: 100%;
-      overflow: hidden;
-    }
-
-    .song-title-wrapper {
-      width: 100%;
-      overflow: hidden;
-      white-space: nowrap;
-      padding: 0 8px;
-      margin-bottom: 4px;
-    }
-
-    .song-title {
-      display: inline-block;
-      font-size: clamp(15px, 2.2vh, 18px);
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-
-    .song-title.marquee-active {
-      padding-left: 100%;
-      animation: titleScroll 12s linear infinite;
-    }
-
-    .song-title.marquee-active:hover {
-      animation-play-state: paused;
-    }
-
-    @keyframes titleScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-100%); }
-    }
-
-    .song-artist {
-      font-size: 13px;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      padding: 0 12px;
-    }
-
-    /* 4 nút tròn đổi màu sóng nhạc */
-    .wave-color-bar {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .color-dot-btn {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-      padding: 0;
-    }
-
-    .color-dot-btn:hover { transform: scale(1.25); }
-    .color-dot-btn.active { transform: scale(1.3); border-color: #ffffff; }
-    .color-dot-btn[data-theme="pink"] { background: #ff2e88; box-shadow: 0 0 10px rgba(255, 46, 136, 0.75); }
-    .color-dot-btn[data-theme="cyan"] { background: #00f5d4; box-shadow: 0 0 10px rgba(0, 245, 212, 0.75); }
-    .color-dot-btn[data-theme="rainbow"] { background: conic-gradient(#ff2e88, #facc15, #00f5d4, #a855f7, #ff2e88); box-shadow: 0 0 10px rgba(168, 85, 247, 0.75); }
-    .color-dot-btn[data-theme="white"] { background: #ffffff; box-shadow: 0 0 10px rgba(255, 255, 255, 0.85); }
-
-    /* Thanh tiến trình */
-    .progress-area {
-      width: 100%;
-      margin-top: 14px;
-    }
-
-    .progress-bar {
-      width: 100%;
-      height: 5px;
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 99px;
-      cursor: pointer;
-      position: relative;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #ff2e88, #f472b6);
-      border-radius: 99px;
-      position: relative;
-      transition: width 0.1s linear;
-    }
-
-    .progress-fill::after {
-      content: '';
-      position: absolute;
-      right: -6px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 0 10px var(--neon-pink);
-    }
-
-    .time-stamps {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 7px;
-    }
-
-    /* Nút điều khiển */
-    .controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      margin-top: 12px;
-    }
-
-    .ctrl-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.08);
-      color: #cbd5e1;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: 0.2s;
-      position: relative;
-    }
-
-    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
-
-    .ctrl-btn.mode-btn {
-      width: 34px;
-      height: 34px;
-      background: transparent;
-      color: var(--text-muted);
-    }
-
-    .ctrl-btn.mode-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
-    .ctrl-btn.mode-btn.active {
-      color: var(--neon-pink);
-      background: rgba(255, 46, 136, 0.16);
-      box-shadow: 0 0 12px rgba(255, 46, 136, 0.4);
-    }
-
-    .repeat-badge {
-      position: absolute;
-      top: 2px;
-      right: 2px;
-      font-size: 8px;
-      font-weight: 800;
-      background: var(--neon-pink);
-      color: #fff;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      line-height: 1;
-    }
-
-    .ctrl-btn.repeat-one .repeat-badge { display: flex; }
-
-    .play-btn {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      border: none;
-      background: var(--neon-pink);
-      color: #fff;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 22px rgba(255, 46, 136, 0.7);
-      transition: transform 0.2s;
-    }
-
-    .play-btn:hover { transform: scale(1.07); }
-
-    .icon-svg { width: 16px; height: 16px; fill: currentColor; }
-    .icon-stroke {
-      width: 16px; height: 16px; fill: none; stroke: currentColor;
-      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
-    }
-
-    /* Cột phải */
-    .right-panel {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .playlist-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      gap: 10px;
-    }
-
-    .playlist-header h2 { font-size: 21px; font-weight: 600; }
-
-    .header-right-tools { display: flex; align-items: center; gap: 8px; }
-
-    .mode-status {
-      font-size: 11px;
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.06);
-      padding: 4px 10px;
-      border-radius: 99px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      white-space: nowrap;
-    }
-
-    .playlist-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 1px;
-      color: var(--neon-pink);
-      margin-bottom: 8px;
-      padding: 0 10px;
-    }
-    .playlist-meta span:last-child { color: var(--text-muted); }
-
-    .song-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      max-height: 365px;
-      overflow-y: auto;
-      padding-right: 4px;
-      overscroll-behavior: contain;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .song-list::-webkit-scrollbar { width: 5px; }
-    .song-list::-webkit-scrollbar-thumb { background: rgba(255, 46, 136, 0.45); border-radius: 99px; }
-
-    .song-item {
-      display: flex;
-      align-items: center;
-      padding: 8px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: 0.2s;
-      font-size: 13px;
-      min-width: 0;
-    }
-
-    .song-item:hover { background: rgba(255, 255, 255, 0.06); }
-    .song-item.active {
-      background: linear-gradient(90deg, rgba(255, 46, 136, 0.28) 0%, rgba(255, 46, 136, 0.05) 100%);
-      border-left: 3px solid var(--neon-pink);
-    }
-
-    .song-index { width: 28px; color: var(--text-muted); font-size: 12px; flex-shrink: 0; }
-    .song-item.active .song-index { color: var(--neon-pink); font-weight: bold; }
-
-    .song-thumb {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      margin-right: 12px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: bold;
-      color: #fff;
-    }
-
-    .song-name {
-      flex: 1;
-      min-width: 0;
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .song-duration { font-size: 12px; color: var(--text-muted); margin-left: 10px; flex-shrink: 0; }
-
-    .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
-    .eq-bars span { width: 2px; background: var(--neon-pink); animation: eqBounce 0.6s ease-in-out infinite alternate; }
-    .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
-    .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
-    @keyframes eqBounce { 0% { height: 3px; } 100% { height: 12px; } }
-
-    .social-footer {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 8px;
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      flex-wrap: wrap;
-    }
-
-    .social-btn {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #e2e8f0;
-      padding: 6px 11px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: 0.2s;
-    }
-
-    .social-btn:hover { background: rgba(255, 46, 136, 0.22); border-color: var(--neon-pink); color: #fff; box-shadow: 0 0 12px rgba(255, 46, 136, 0.45); }
-    .social-btn.fb:hover { background: rgba(24, 119, 242, 0.25); border-color: #3b82f6; box-shadow: 0 0 12px rgba(59, 130, 246, 0.5); }
-    .social-btn.tt:hover { background: rgba(0, 245, 212, 0.2); border-color: #00f5d4; box-shadow: 0 0 12px rgba(0, 245, 212, 0.45); }
-    .social-btn.zl:hover { background: rgba(0, 104, 255, 0.25); border-color: #38bdf8; box-shadow: 0 0 12px rgba(56, 189, 248, 0.5); }
-
-    .bottom-ticker {
-      width: 100%;
-      max-width: 980px;
-      margin-top: 18px;
-      border-top: 1px solid rgba(255, 46, 136, 0.5);
-      padding-top: 8px;
-      overflow: hidden;
-      white-space: nowrap;
-      font-size: 13px;
-      color: #e2e8f0;
-    }
-
-    .ticker-text { display: inline-block; padding-left: 100%; animation: marquee 18s linear infinite; }
-    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: rgba(15, 23, 42, 0.94);
-      border: 1px solid var(--neon-pink);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 12px;
-      box-shadow: 0 0 20px rgba(255, 46, 136, 0.5);
-      opacity: 0;
-      transform: translateY(12px);
-      pointer-events: none;
-      transition: 0.25s;
-      z-index: 999;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    .hidden-sc-widget {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-      z-index: -1;
-      overflow: hidden;
-    }
-
-    /* Desktop / Wide responsiveness */
-    @media (min-width: 769px) {
-      body { justify-content: center; }
-      .player-container {
-        max-height: calc(100vh - 80px);
-        max-height: calc(100dvh - 80px);
-        grid-template-rows: minmax(0, 1fr);
-        align-items: stretch;
-      }
-      .left-panel { min-height: 0; overflow-y: auto; scrollbar-width: none; }
-      .left-panel::-webkit-scrollbar { display: none; }
-      .right-panel { min-height: 0; display: flex; flex-direction: column; }
-      .right-panel > .social-footer { flex-shrink: 0; }
-      .song-list { flex: 1 1 auto; min-height: 0; max-height: none; }
-    }
-
-    @media (min-width: 769px) and (max-height: 700px) {
-      .player-container { padding: 16px 20px; gap: 20px; }
-      .vinyl-wrapper { width: clamp(140px, 30vh, 200px); margin: 2px 0; }
-      .wave-color-bar { margin-top: 6px; }
-      .progress-area { margin-top: 8px; }
-      .controls { margin-top: 8px; }
-      .bottom-ticker { margin-top: 10px; }
-    }
-
-    @media (max-width: 768px) {
-      body { justify-content: flex-start; padding-top: 12px; }
-      .player-container {
-        grid-template-columns: 1fr;
-        max-height: none;
-        padding: 18px 14px;
-        gap: 18px;
-        border-radius: 22px;
-      }
-      .left-panel { gap: 6px; }
-      .vinyl-wrapper { width: clamp(190px, 60vw, 250px); margin: 8px 0; }
-      .upload-btn { padding: 7px 11px; font-size: 12px; }
-      .controls { gap: 14px; margin-top: 12px; }
-      .ctrl-btn { width: 42px; height: 42px; }
-      .ctrl-btn.mode-btn { width: 38px; height: 38px; }
-      .play-btn { width: 58px; height: 58px; }
-      .progress-bar { height: 7px; }
-      .progress-area { margin-top: 14px; }
-      .color-dot-btn { width: 20px; height: 20px; }
-      .wave-color-bar { gap: 16px; margin-top: 10px; }
-      .song-list { max-height: min(46vh, 420px); min-height: 160px; }
-      .song-item { padding: 10px 12px; }
-      .social-footer { justify-content: center; }
-      .social-btn { padding: 8px 13px; font-size: 12px; }
-      .bottom-ticker { margin-top: 14px; font-size: 12px; }
-      .toast { left: 12px; right: 12px; bottom: max(14px, env(safe-area-inset-bottom)); text-align: center; }
-    }
-
-    /* ===== Right Panel Views (Chat & Game) ===== */
-    .right-chat-view,
-    .right-game-view {
-      display: none;
-      flex: 1 1 auto;
-      min-height: 260px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-      background: rgba(15, 21, 36, 0.95);
-    }
-
-    .right-panel.chat-mode .right-chat-view,
-    .right-panel.game-mode .right-game-view {
-      display: flex;
-      flex-direction: column;
-      flex: 1 1 auto;
-      min-height: 0;
-    }
-
-    .right-panel.chat-mode .playlist-meta,
-    .right-panel.chat-mode .song-list,
-    .right-panel.game-mode .playlist-meta,
-    .right-panel.game-mode .song-list,
-    .right-panel.game-mode .playlist-header {
-      display: none;
-    }
-
-    @media (max-width: 768px) {
-      .right-chat-view {
-        flex: 0 0 auto;
-        height: 360px;
-        min-height: 260px;
-      }
-      .right-game-view {
-        flex: 0 0 auto;
-        height: 490px;
-        min-height: 420px;
-      }
-    }
-
-    /* ===== Game Cờ Caro Online & Xếp Hạng ===== */
-    .right-game-view {
-      border-color: rgba(157, 78, 221, 0.48);
-      padding: 7px;
-      gap: 6px;
-    }
-
-    .caro-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .caro-title {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #f8fafc;
-    }
-
-    .caro-status-pill {
-      padding: 3px 9px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 700;
-      border: 1px solid rgba(251, 191, 36, 0.55);
-      background: rgba(251, 191, 36, 0.14);
-      color: #fbbf24;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 210px;
-    }
-    .caro-status-pill.x-turn { border-color: rgba(255, 46, 136, 0.65); background: rgba(255, 46, 136, 0.16); color: #ff85b8; }
-    .caro-status-pill.o-turn { border-color: rgba(0, 245, 212, 0.65); background: rgba(0, 245, 212, 0.16); color: #5eead4; }
-    .caro-status-pill.urgent { border-color: #f43f5e; background: rgba(244, 63, 94, 0.24); color: #fda4af; }
-
-    .caro-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .caro-tab-btn {
-      padding: 5px 8px;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.05);
-      color: #94a3b8;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.18s;
-    }
-
-    .caro-tab-btn.active {
-      background: rgba(0, 245, 212, 0.2);
-      border-color: #00f5d4;
-      color: #fff;
-      font-weight: 700;
-    }
-
-    .caro-tab-btn[data-tab="leaderboard"].active {
-      background: rgba(251, 191, 36, 0.2);
-      border-color: #fbbf24;
-    }
-
-    .caro-score-actions-row {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      flex-shrink: 0;
-    }
-    .caro-score-actions-row::-webkit-scrollbar { display: none; }
-
-    .caro-score-badge {
-      padding: 3px 7px;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .caro-score-badge.x { background: rgba(255, 46, 136, 0.14); border: 1px solid rgba(255, 46, 136, 0.4); color: #ff85b8; }
-    .caro-score-badge.d { background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.35); color: #94a3b8; }
-    .caro-score-badge.o { background: rgba(0, 245, 212, 0.14); border: 1px solid rgba(0, 245, 212, 0.4); color: #5eead4; }
-
-    .caro-mini-btn {
-      padding: 3px 8px;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.06);
-      color: #cbd5e1;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .caro-mini-btn.active { border-color: var(--neon-purple); background: rgba(157, 78, 221, 0.25); color: #fff; }
-    .caro-mini-btn.pink { border-color: rgba(255, 46, 136, 0.6); background: rgba(255, 46, 136, 0.18); color: #fff; }
-    .caro-mini-btn[hidden] { display: none; }
-
-    .caro-timer-track {
-      width: 100%;
-      height: 3px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.09);
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-    .caro-timer-track[hidden] { display: none; }
-    .caro-timer-fill {
-      height: 100%;
-      width: 100%;
-      background: var(--neon-pink);
-      border-radius: 99px;
-      transition: width 0.22s linear, background-color 0.2s;
-    }
-
-    .caro-split-body {
-      flex: 1 1 auto;
-      min-height: 0;
-      display: flex;
-      gap: 5px;
-    }
-
-    .caro-main-pane {
-      flex: 1 1 auto;
-      min-width: 0;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .caro-board-wrap {
-      flex: 1 1 auto;
-      min-height: 0;
-      width: 100%;
-      background: #0a0f1d;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-    }
-    .caro-board-wrap.zoomed {
-      overflow: auto;
-      align-items: flex-start;
-      justify-content: flex-start;
-    }
-
-    #caroBoardCanvas {
-      display: block;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    /* Slim Right-Side Player List (Name + Invite only) */
-    .caro-players-sidebar {
-      width: 124px;
-      flex-shrink: 0;
-      background: #0a0f1d;
-      border: 1px solid rgba(157, 78, 221, 0.32);
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-      overflow: hidden;
-    }
-    @media (max-width: 480px) {
-      .caro-players-sidebar { width: 98px; }
-    }
-
-    .caro-players-head {
-      padding: 5px 7px;
-      background: rgba(157, 78, 221, 0.16);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      font-weight: 700;
-      color: #f1f5f9;
-      flex-shrink: 0;
-    }
-    .caro-players-head span:last-child { color: #4ade80; font-size: 10px; }
-
-    .caro-players-list {
-      flex: 1 1 auto;
-      min-height: 0;
-      overflow-y: auto;
-      padding: 4px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .caro-players-list::-webkit-scrollbar { width: 3px; }
-    .caro-players-list::-webkit-scrollbar-thumb { background: rgba(157, 78, 221, 0.4); border-radius: 99px; }
-
-    .caro-player-row {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px;
-      border-radius: 7px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 11px;
-      min-width: 0;
-    }
-    .caro-player-row.me { border-color: rgba(255, 46, 136, 0.45); }
-    .caro-player-row.opponent { border-color: rgba(0, 245, 212, 0.65); }
-
-    .caro-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #4ade80;
-      flex-shrink: 0;
-    }
-
-    .caro-pname {
-      flex: 1;
-      min-width: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: #f1f5f9;
-      font-weight: 500;
-    }
-    .caro-player-row.me .caro-pname { color: #ff85b8; }
-
-    .caro-invite-btn {
-      padding: 2px 6px;
-      border-radius: 5px;
-      border: 1px solid rgba(0, 245, 212, 0.65);
-      background: rgba(0, 245, 212, 0.2);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .caro-invite-btn:hover { background: #0891b2; }
-
-    .caro-tag-self { font-size: 10px; font-weight: 700; color: #ff85b8; flex-shrink: 0; }
-    .caro-tag-opp { font-size: 10px; font-weight: 700; color: #5eead4; flex-shrink: 0; }
-
-    /* Leaderboard inside Game */
-    .caro-leaderboard-view {
-      display: none;
-      flex: 1 1 auto;
-      min-height: 0;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .caro-leaderboard-view.active { display: flex; }
-
-    .caro-lb-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .caro-lb-title { font-size: 12px; font-weight: 700; color: #fbbf24; }
-    .caro-lb-sub { font-size: 10px; color: #94a3b8; }
-
-    .caro-my-rank-card {
-      background: rgba(157, 78, 221, 0.14);
-      border: 1px solid rgba(157, 78, 221, 0.45);
-      border-radius: 9px;
-      padding: 6px 9px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-      font-size: 11px;
-    }
-
-    .caro-lb-list {
-      flex: 1 1 auto;
-      min-height: 0;
-      overflow-y: auto;
-      background: #0a0f1d;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-      padding: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .caro-lb-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 8px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 11px;
-    }
-    .caro-lb-row.me { border-color: rgba(255, 46, 136, 0.6); background: rgba(255, 46, 136, 0.12); }
-    .caro-lb-row.top1 { border-color: rgba(251, 191, 36, 0.65); }
-
-    .caro-lb-rank { width: 24px; font-weight: 800; color: #fbbf24; flex-shrink: 0; }
-    .caro-lb-pts {
-      padding: 2px 7px;
-      border-radius: 7px;
-      background: rgba(251, 191, 36, 0.16);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: #fbbf24;
-      font-weight: 700;
-      font-size: 10px;
-      flex-shrink: 0;
-    }
-
-    /* Synced Mini Chat Strip inside Game */
-    .caro-mini-chat {
-      background: #0a0f1b;
-      border: 1px solid rgba(0, 245, 212, 0.28);
-      border-radius: 9px;
-      padding: 4px 7px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      flex-shrink: 0;
-    }
-    .caro-mini-last {
-      font-size: 10px;
-      color: #94a3b8;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .caro-mini-input-row {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .caro-mini-input {
-      flex: 1;
-      min-width: 0;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #f1f5f9;
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 11px;
-      outline: none;
-    }
-    .caro-mini-send,
-    .caro-mini-openchat {
-      padding: 4px 8px;
-      border-radius: 6px;
-      border: none;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .caro-mini-send { background: rgba(0, 245, 212, 0.22); color: #5eead4; }
-    .caro-mini-openchat { background: rgba(255, 46, 136, 0.22); color: #ff85b8; }
-
-    /* --- Meebo Chat Room Scoped Styles --- */
-    .chat-panel-wrapper {
-      --chat-accent: #ff2e88;
-      --chat-accent-2: #c084fc;
-      --chat-accent-soft: rgba(255, 46, 136, 0.16);
-      --chat-accent-border: rgba(255, 46, 136, 0.42);
-      --chat-accent-glow: rgba(255, 46, 136, 0.35);
-      --chat-header-bg: linear-gradient(135deg, #ff2e88 0%, #831843 100%);
-      --chat-btn-bg: linear-gradient(180deg, #ff2e88 0%, #db2777 100%);
-      --chat-btn-hover: #f43f8e;
-      --chat-surface: rgba(15, 21, 36, 0.94);
-      --chat-surface-2: rgba(22, 30, 50, 0.92);
-      --chat-surface-3: rgba(10, 15, 27, 0.9);
-      --chat-border: rgba(255, 255, 255, 0.12);
-      --chat-text: #f1f5f9;
-      --chat-muted: #94a3b8;
-
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      height: 100%;
-      min-height: 0;
-      position: relative;
-      font-size: 13px;
-      color: var(--chat-text);
-    }
-
-    .chat-panel-wrapper[data-chat-theme="cyan"] {
-      --chat-accent: #00f5d4;
-      --chat-accent-soft: rgba(0, 245, 212, 0.15);
-      --chat-accent-border: rgba(0, 245, 212, 0.42);
-      --chat-accent-glow: rgba(0, 245, 212, 0.35);
-      --chat-header-bg: linear-gradient(135deg, #0284c7 0%, #0f766e 100%);
-      --chat-btn-bg: linear-gradient(180deg, #06b6d4 0%, #0284c7 100%);
-      --chat-btn-hover: #00d8bc;
-    }
-
-    .chat-panel-wrapper[data-chat-theme="rainbow"] {
-      --chat-accent: #c084fc;
-      --chat-accent-soft: rgba(168, 85, 247, 0.18);
-      --chat-accent-border: rgba(192, 132, 252, 0.48);
-      --chat-accent-glow: rgba(168, 85, 247, 0.4);
-      --chat-header-bg: linear-gradient(135deg, #ff2e88 0%, #7c3aed 52%, #0284c7 100%);
-      --chat-btn-bg: linear-gradient(135deg, #ff2e88 0%, #8b5cf6 55%, #06b6d4 100%);
-      --chat-btn-hover: #a855f7;
-    }
-
-    .chat-panel-wrapper[data-chat-theme="white"] {
-      --chat-accent: #f8fafc;
-      --chat-accent-soft: rgba(248, 250, 252, 0.15);
-      --chat-accent-border: rgba(248, 250, 252, 0.38);
-      --chat-accent-glow: rgba(248, 250, 252, 0.28);
-      --chat-header-bg: linear-gradient(135deg, #334155 0%, #1e293b 100%);
-      --chat-btn-bg: linear-gradient(180deg, #475569 0%, #334155 100%);
-      --chat-btn-hover: #64748b;
-    }
-
-    .chat-panel-wrapper * { box-sizing: border-box; }
-    .chat-panel-wrapper .app { display: flex; flex-direction: column; width: 100%; height: 100%; background: var(--chat-surface); color: var(--chat-text); }
-    .chat-panel-wrapper .header { background: var(--chat-header-bg); color: #fff; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; border-bottom: 1px solid var(--chat-accent-border); flex-shrink: 0; }
-    .chat-panel-wrapper .header-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
-    .chat-panel-wrapper .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; flex-shrink: 0; }
-    .chat-panel-wrapper .room-title { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .chat-panel-wrapper .online-badge { background: rgba(11, 17, 30, 0.35); border: 1px solid rgba(255, 255, 255, 0.25); color: #fff; padding: 2px 7px; border-radius: 99px; font-size: 11px; white-space: nowrap; flex-shrink: 0; }
-    .chat-panel-wrapper .header-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-    .chat-panel-wrapper .h-btn { background: rgba(11, 17, 30, 0.32); border: 1px solid rgba(255, 255, 255, 0.28); color: #fff; padding: 3px 7px; border-radius: 6px; font-size: 11px; cursor: pointer; white-space: nowrap; transition: 0.2s; }
-    .chat-panel-wrapper .h-btn:hover { background: rgba(11, 17, 30, 0.55); border-color: #fff; }
-    .chat-panel-wrapper .room-tabs { display: flex; background: var(--chat-surface-3); border-bottom: 1px solid var(--chat-border); padding: 5px 8px 0; gap: 5px; flex-shrink: 0; overflow-x: auto; }
-    .chat-panel-wrapper .room-tab { padding: 5px 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); border-bottom: none; border-radius: 8px 8px 0 0; font-size: 11px; font-weight: 600; color: var(--chat-muted); cursor: pointer; white-space: nowrap; transition: 0.2s; }
-    .chat-panel-wrapper .room-tab.active { background: var(--chat-accent-soft); color: var(--chat-accent); border-color: var(--chat-accent-border); box-shadow: inset 0 2px 0 var(--chat-accent); position: relative; top: 1px; }
-    .chat-panel-wrapper .pm-banner { display: none; background: var(--chat-accent-soft); border-bottom: 1px solid var(--chat-accent-border); padding: 5px 10px; font-size: 12px; color: var(--chat-text); align-items: center; justify-content: space-between; flex-shrink: 0; }
-    .chat-panel-wrapper .pm-banner.active { display: flex; }
-    .chat-panel-wrapper .pm-close { background: var(--chat-btn-bg); color: #fff; border: none; border-radius: 5px; padding: 2px 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
-    .chat-panel-wrapper .main { display: flex; flex: 1; min-height: 0; position: relative; }
-    .chat-panel-wrapper .chat-col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-    .chat-panel-wrapper .messages { flex: 1; padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; background: rgba(11, 17, 30, 0.55); }
-    .chat-panel-wrapper .msg { line-height: 1.45; word-wrap: break-word; font-size: 13px; color: var(--chat-text); }
-    .chat-panel-wrapper .msg.system { color: var(--chat-muted); font-style: italic; font-size: 12px; background: rgba(255, 255, 255, 0.04); padding: 5px 8px; border-radius: 6px; border-left: 3px solid var(--chat-accent); }
-    .chat-panel-wrapper .msg.buzz { color: #fda4af; font-weight: 700; background: rgba(244, 63, 94, 0.14); padding: 5px 8px; border-radius: 6px; border-left: 3px solid #f43f5e; }
-    .chat-panel-wrapper .msg.pm { background: var(--chat-accent-soft); padding: 5px 8px; border-radius: 6px; border-left: 3px solid var(--chat-accent); }
-    .chat-panel-wrapper .msg-time { color: var(--chat-muted); font-size: 10px; margin-right: 4px; }
-    .chat-panel-wrapper .msg-author { font-weight: 700; color: var(--chat-accent) !important; cursor: pointer; }
-    .chat-panel-wrapper .msg-author:hover { text-decoration: underline; }
-    .chat-panel-wrapper .badge-admin { background: #e11d48; color: #fff; font-size: 9px; padding: 1px 4px; border-radius: 4px; margin-right: 3px; }
-    .chat-panel-wrapper .badge-mod { background: #059669; color: #fff; font-size: 9px; padding: 1px 4px; border-radius: 4px; margin-right: 3px; }
-    .chat-panel-wrapper .chat-img { max-width: 180px; max-height: 140px; border-radius: 8px; border: 1px solid var(--chat-accent-border); margin-top: 4px; display: block; cursor: pointer; }
-    .chat-panel-wrapper .users-sidebar { width: 136px; background: var(--chat-surface-2); border-left: 1px solid var(--chat-border); display: flex; flex-direction: column; flex-shrink: 0; }
-    .chat-panel-wrapper .users-header { padding: 6px 8px; font-size: 11px; font-weight: 700; color: var(--chat-accent); background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid var(--chat-border); display: flex; justify-content: space-between; }
-    .chat-panel-wrapper .users-list { flex: 1; overflow-y: auto; padding: 4px; }
-    .chat-panel-wrapper .user-item { padding: 5px 6px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--chat-text); transition: 0.15s; }
-    .chat-panel-wrapper .user-item:hover { background: var(--chat-accent-soft); }
-    .chat-panel-wrapper .user-avatar { font-size: 14px; flex-shrink: 0; }
-    .chat-panel-wrapper .user-info { min-width: 0; flex: 1; }
-    .chat-panel-wrapper .user-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .chat-panel-wrapper .user-status { font-size: 10px; color: var(--chat-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    @media (max-width: 420px) {
-      .chat-panel-wrapper .users-sidebar { position: absolute; top: 0; right: 0; bottom: 0; width: 170px; z-index: 20; background: #111827; box-shadow: -4px 0 14px rgba(0, 0, 0, 0.55); display: none; }
-      .chat-panel-wrapper .users-sidebar.open { display: flex; }
-    }
-
-    .chat-panel-wrapper .toolbar { display: flex; align-items: center; gap: 4px; padding: 5px 7px; background: var(--chat-surface-2); border-top: 1px solid var(--chat-border); flex-wrap: wrap; flex-shrink: 0; }
-    .chat-panel-wrapper .t-btn { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 5px; padding: 2px 7px; font-size: 11px; cursor: pointer; color: var(--chat-text); }
-    .chat-panel-wrapper .t-btn.active { background: var(--chat-accent-soft); border-color: var(--chat-accent); color: var(--chat-accent); font-weight: 700; }
-    .chat-panel-wrapper .color-picker { width: 22px; height: 21px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 5px; padding: 0; cursor: pointer; background: transparent; }
-    .chat-panel-wrapper .sound-label { margin-left: auto; font-size: 11px; color: var(--chat-muted); display: flex; align-items: center; gap: 4px; cursor: pointer; }
-    .chat-panel-wrapper .sound-label input { accent-color: var(--chat-accent); }
-    .chat-panel-wrapper .emoji-box { display: none; background: var(--chat-surface-2); border-top: 1px solid var(--chat-border); padding: 6px; gap: 4px; flex-wrap: wrap; max-height: 95px; overflow-y: auto; flex-shrink: 0; }
-    .chat-panel-wrapper .emoji-box.open { display: flex; }
-    .chat-panel-wrapper .emoji-item { cursor: pointer; padding: 3px 5px; border-radius: 5px; font-size: 15px; }
-    .chat-panel-wrapper .input-area { display: flex; padding: 7px; gap: 6px; background: var(--chat-surface-3); border-top: 1px solid var(--chat-border); flex-shrink: 0; }
-    .chat-panel-wrapper .chat-input { flex: 1; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); color: var(--chat-text); border-radius: 8px; padding: 6px 10px; font-size: 13px; outline: none; }
-    .chat-panel-wrapper .send-btn { background: var(--chat-btn-bg); color: #fff; border: 1px solid var(--chat-accent-border); border-radius: 8px; padding: 0 14px; font-weight: 700; font-size: 12px; cursor: pointer; }
-
-    /* Modals */
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(7, 11, 20, 0.72); backdrop-filter: blur(4px); z-index: 60; align-items: center; justify-content: center; padding: 12px; }
-    .modal-backdrop.open { display: flex; }
-    .modal { background: #141c2f; color: #f1f5f9; border: 1px solid var(--chat-accent-border, rgba(255, 46, 136, 0.42)); border-radius: 12px; width: 100%; max-width: 320px; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65); overflow: hidden; }
-    .modal.lightbox { max-width: min(92vw, 680px); }
-    .modal-head { background: var(--chat-header-bg, linear-gradient(135deg, #ff2e88 0%, #831843 100%)); color: #fff; padding: 9px 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
-    .modal-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-    .modal-body label { font-size: 11px; font-weight: 600; color: #94a3b8; }
-    .modal-body input, .modal-body select { width: 100%; background: rgba(255, 255, 255, 0.06); color: #fff; padding: 6px 8px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 6px; font-size: 12px; outline: none; }
-    .modal-body select option { background: #141c2f; color: #fff; }
-    .modal-foot { padding: 8px 12px; background: rgba(10, 15, 27, 0.75); border-top: 1px solid rgba(255, 255, 255, 0.08); display: flex; justify-content: flex-end; gap: 6px; }
-    .modal-foot .t-btn { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 6px; padding: 5px 10px; font-size: 12px; color: #e2e8f0; cursor: pointer; }
-    .modal-foot .send-btn { background: var(--chat-btn-bg, linear-gradient(180deg, #ff2e88 0%, #db2777 100%)); color: #fff; border: none; border-radius: 6px; padding: 5px 12px; font-weight: 700; cursor: pointer; }
-    .modal-foot .send-btn.danger { background: #dc2626; }
-    .action-btn { width: 100%; padding: 7px 10px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 7px; background: rgba(255, 255, 255, 0.06); color: #f1f5f9; text-align: left; cursor: pointer; font-size: 12px; font-weight: 600; }
-    .action-btn:hover { background: rgba(255, 46, 136, 0.18); border-color: rgba(255, 46, 136, 0.45); }
-    .action-btn.danger { color: #fda4af; border-color: rgba(244, 63, 94, 0.4); background: rgba(244, 63, 94, 0.12); }
-
-    @keyframes buzzShake {
-      0%, 100% { transform: translate(0, 0); }
-      15% { transform: translate(-6px, -4px); }
-      30% { transform: translate(6px, 4px); }
-      45% { transform: translate(-6px, 4px); }
-      60% { transform: translate(6px, -4px); }
-      75% { transform: translate(-4px, 2px); }
-    }
-    .shake { animation: buzzShake 0.45s ease-in-out; }
-  </style>
+  <style>:root{--neon-pink:#ff2e88;--neon-cyan:#00f5d4;--neon-purple:#9d4edd;--bg-dark:#0b111e;--card-bg:#192030c2;--text-main:#fff;--text-muted:#94a3b8}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif}html{-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%}body{min-height:100dvh;color:var(--text-main);padding:clamp(10px,2vh,24px) clamp(10px,2vw,24px);padding-left:max(clamp(10px, 2vw, 24px), env(safe-area-inset-left));padding-right:max(clamp(10px, 2vw, 24px), env(safe-area-inset-right));padding-bottom:max(clamp(10px, 2vh, 24px), env(safe-area-inset-bottom));background:radial-gradient(circle at 20% 30%,#241838 0%,#0b111e 60%,#070b14 100%);flex-direction:column;justify-content:center;align-items:center;display:flex;overflow-x:hidden}.player-container{background:var(--card-bg);-webkit-backdrop-filter:blur(22px);border:1px solid #ffffff17;border-radius:28px;grid-template-columns:1fr 1.25fr;gap:clamp(18px,2.6vw,34px);width:100%;max-width:min(980px,100%);padding:clamp(18px,3vh,34px) clamp(18px,2.6vw,34px);display:grid;box-shadow:0 25px 60px #000000a6}.left-panel{flex-direction:column;justify-content:space-between;align-items:center;min-width:0;display:flex}.top-bar{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;width:100%;display:flex}.top-actions{flex-wrap:wrap;justify-content:center;gap:6px;width:100%;display:flex}.upload-btn{color:#ff85b8;cursor:pointer;background:#ff2e8824;border:1px solid #ff2e8873;border-radius:99px;align-items:center;gap:5px;padding:6px 11px;font-size:11px;font-weight:600;transition:all .2s;display:inline-flex}.upload-btn:hover{background:var(--neon-pink);color:#fff;box-shadow:0 0 14px #ff2e888c}.upload-btn.secondary{color:#67e8f9;background:#00f5d41a;border-color:#00f5d459}.upload-btn.secondary:hover{color:#fff;background:#0891b2;box-shadow:0 0 14px #00f5d473}.upload-btn.game-btn{color:#d8b4fe;background:#9d4edd29;border-color:#9d4edd73}.upload-btn.game-btn:hover,.upload-btn.game-btn.active{background:var(--neon-purple);color:#fff;border-color:#c084fc;box-shadow:0 0 14px #9d4edd8c}.upload-btn.active{background:var(--neon-pink);border-color:var(--neon-pink);color:#fff;box-shadow:0 0 14px #ff2e888c}.upload-btn.secondary.active{background:#0891b2;border-color:#00f5d4;box-shadow:0 0 14px #00f5d480}.upload-btn.danger{color:#fca5a5;background:#ef44441f;border-color:#ef444473}.upload-btn.danger:hover{color:#fff;background:#dc2626;box-shadow:0 0 14px #ef444480}.upload-btn[hidden]{display:none}.vinyl-wrapper{aspect-ratio:1;justify-content:center;align-items:center;width:clamp(170px,34vh,245px);height:auto;margin:8px 0;display:flex;position:relative}#circleWaveCanvas{pointer-events:none;z-index:1;width:100%;height:100%;position:absolute;inset:0}.vinyl-disc{aspect-ratio:1;z-index:2;background:repeating-radial-gradient(#111 0 3px,#1e1e24 4px,#111 6px);border:3px solid #2c3142;border-radius:50%;justify-content:center;align-items:center;width:66%;height:auto;transition:transform 80ms ease-out;animation:12s linear infinite paused spin;display:flex;box-shadow:0 10px 30px #000000d9}.vinyl-disc.playing{animation-play-state:running}.vinyl-center{aspect-ratio:1;background:radial-gradient(circle,#38bdf8 0%,#0284c7 65%,#0f172a 100%);border:clamp(3px,.6vw,5px) solid #0f172a;border-radius:50%;justify-content:center;align-items:center;width:35%;height:auto;display:flex}.vinyl-hole{background:#0b111e;border-radius:50%;width:12px;height:12px}@keyframes spin{to{transform:rotate(360deg)}}.song-info{text-align:center;width:100%;margin-top:2px;overflow:hidden}.song-title-wrapper{white-space:nowrap;width:100%;margin-bottom:4px;padding:0 8px;overflow:hidden}.song-title{letter-spacing:.5px;text-transform:uppercase;font-size:clamp(15px,2.2vh,18px);font-weight:700;display:inline-block}.song-title.marquee-active{padding-left:100%;animation:12s linear infinite titleScroll}.song-title.marquee-active:hover{animation-play-state:paused}@keyframes titleScroll{0%{transform:translate(0)}to{transform:translate(-100%)}}.song-artist{color:var(--text-muted);white-space:nowrap;text-overflow:ellipsis;padding:0 12px;font-size:13px;overflow:hidden}.wave-color-bar{justify-content:center;align-items:center;gap:12px;margin-top:10px;display:flex}.color-dot-btn{cursor:pointer;border:2px solid #ffffff40;border-radius:50%;width:16px;height:16px;padding:0;transition:transform .2s,box-shadow .2s,border-color .2s}.color-dot-btn:hover{transform:scale(1.25)}.color-dot-btn.active{border-color:#fff;transform:scale(1.3)}.color-dot-btn[data-theme=pink]{background:#ff2e88;box-shadow:0 0 10px #ff2e88bf}.color-dot-btn[data-theme=cyan]{background:#00f5d4;box-shadow:0 0 10px #00f5d4bf}.color-dot-btn[data-theme=rainbow]{background:conic-gradient(#ff2e88,#facc15,#00f5d4,#a855f7,#ff2e88);box-shadow:0 0 10px #a855f7bf}.color-dot-btn[data-theme=white]{background:#fff;box-shadow:0 0 10px #ffffffd9}.progress-area{width:100%;margin-top:14px}.progress-bar{cursor:pointer;background:#ffffff26;border-radius:99px;width:100%;height:5px;position:relative}.progress-fill{background:linear-gradient(90deg,#ff2e88,#f472b6);border-radius:99px;width:0%;height:100%;transition:width .1s linear;position:relative}.progress-fill:after{content:"";width:13px;height:13px;box-shadow:0 0 10px var(--neon-pink);background:#fff;border-radius:50%;position:absolute;top:50%;right:-6px;transform:translateY(-50%)}.time-stamps{color:var(--text-muted);justify-content:space-between;margin-top:7px;font-size:11px;display:flex}.controls{justify-content:center;align-items:center;gap:16px;margin-top:12px;display:flex}.ctrl-btn{color:#cbd5e1;cursor:pointer;background:#ffffff14;border:none;border-radius:50%;justify-content:center;align-items:center;width:38px;height:38px;transition:all .2s;display:flex;position:relative}.ctrl-btn:hover{color:#fff;background:#ffffff2e}.ctrl-btn.mode-btn{width:34px;height:34px;color:var(--text-muted);background:0 0}.ctrl-btn.mode-btn:hover{color:#fff;background:#ffffff14}.ctrl-btn.mode-btn.active{color:var(--neon-pink);background:#ff2e8829;box-shadow:0 0 12px #ff2e8866}.repeat-badge{background:var(--neon-pink);color:#fff;border-radius:50%;justify-content:center;align-items:center;width:12px;height:12px;font-size:8px;font-weight:800;line-height:1;display:none;position:absolute;top:2px;right:2px}.ctrl-btn.repeat-one .repeat-badge{display:flex}.play-btn{background:var(--neon-pink);color:#fff;cursor:pointer;border:none;border-radius:50%;justify-content:center;align-items:center;width:52px;height:52px;transition:transform .2s;display:flex;box-shadow:0 0 22px #ff2e88b3}.play-btn:hover{transform:scale(1.07)}.icon-svg{fill:currentColor;width:16px;height:16px}.icon-stroke{fill:none;stroke:currentColor;stroke-width:2px;stroke-linecap:round;stroke-linejoin:round;width:16px;height:16px}.right-panel{flex-direction:column;min-width:0;display:flex}.playlist-header{justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;display:flex}.playlist-header h2{font-size:21px;font-weight:600}.header-right-tools{align-items:center;gap:8px;display:flex}.mode-status{color:var(--text-muted);white-space:nowrap;background:#ffffff0f;border:1px solid #ffffff14;border-radius:99px;padding:4px 10px;font-size:11px}.playlist-meta{letter-spacing:1px;color:var(--neon-pink);justify-content:space-between;margin-bottom:8px;padding:0 10px;font-size:11px;font-weight:600;display:flex}.playlist-meta span:last-child{color:var(--text-muted)}.song-list{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;flex-direction:column;gap:4px;max-height:365px;padding-right:4px;list-style:none;display:flex;overflow-y:auto}.song-list::-webkit-scrollbar{width:5px}.song-list::-webkit-scrollbar-thumb{background:#ff2e8873;border-radius:99px}.song-item{cursor:pointer;border-radius:10px;align-items:center;min-width:0;padding:8px 12px;font-size:13px;transition:all .2s;display:flex}.song-item:hover{background:#ffffff0f}.song-item.active{border-left:3px solid var(--neon-pink);background:linear-gradient(90deg,#ff2e8847 0%,#ff2e880d 100%)}.song-index{width:28px;color:var(--text-muted);flex-shrink:0;font-size:12px}.song-item.active .song-index{color:var(--neon-pink);font-weight:700}.song-thumb{color:#fff;border-radius:6px;flex-shrink:0;justify-content:center;align-items:center;width:28px;height:28px;margin-right:12px;font-size:12px;font-weight:700;display:flex}.song-name{white-space:nowrap;text-overflow:ellipsis;flex:1;min-width:0;font-weight:500;overflow:hidden}.song-duration{color:var(--text-muted);flex-shrink:0;margin-left:10px;font-size:12px}.eq-bars{align-items:flex-end;gap:2px;height:12px;display:inline-flex}.eq-bars span{background:var(--neon-pink);width:2px;animation:.6s ease-in-out infinite alternate eqBounce}.eq-bars span:nth-child(2){animation-delay:.2s}.eq-bars span:nth-child(3){animation-delay:.4s}@keyframes eqBounce{0%{height:3px}to{height:12px}}.social-footer{border-top:1px solid #ffffff0f;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;margin-top:14px;padding-top:10px;display:flex}.social-btn{color:#e2e8f0;cursor:pointer;background:#ffffff12;border:1px solid #ffffff24;border-radius:99px;align-items:center;gap:5px;padding:6px 11px;font-size:11px;font-weight:600;text-decoration:none;transition:all .2s;display:inline-flex}.social-btn:hover{border-color:var(--neon-pink);color:#fff;background:#ff2e8838;box-shadow:0 0 12px #ff2e8873}.social-btn.fb:hover{background:#1877f240;border-color:#3b82f6;box-shadow:0 0 12px #3b82f680}.social-btn.tt:hover{background:#00f5d433;border-color:#00f5d4;box-shadow:0 0 12px #00f5d473}.social-btn.zl:hover{background:#0068ff40;border-color:#38bdf8;box-shadow:0 0 12px #38bdf880}.bottom-ticker{white-space:nowrap;color:#e2e8f0;border-top:1px solid #ff2e8880;width:100%;max-width:980px;margin-top:18px;padding-top:8px;font-size:13px;overflow:hidden}.ticker-text{padding-left:100%;animation:18s linear infinite marquee;display:inline-block}@keyframes marquee{0%{transform:translate(0)}to{transform:translate(-100%)}}.toast{border:1px solid var(--neon-pink);color:#fff;opacity:0;pointer-events:none;z-index:999;background:#0f172af0;border-radius:12px;padding:10px 16px;font-size:12px;transition:all .25s;position:fixed;bottom:24px;right:24px;transform:translateY(12px);box-shadow:0 0 20px #ff2e8880}.toast.show{opacity:1;transform:translateY(0)}.hidden-sc-widget{opacity:0;pointer-events:none;z-index:-1;width:1px;height:1px;position:absolute;overflow:hidden}@media (width>=769px){body{justify-content:center}.player-container{grid-template-rows:minmax(0,1fr);align-items:stretch;max-height:calc(100dvh - 80px)}.left-panel{scrollbar-width:none;min-height:0;overflow-y:auto}.left-panel::-webkit-scrollbar{display:none}.right-panel{flex-direction:column;min-height:0;display:flex}.right-panel>.social-footer{flex-shrink:0}.song-list{flex:auto;min-height:0;max-height:none}}@media (width>=769px) and (height<=700px){.player-container{gap:20px;padding:16px 20px}.vinyl-wrapper{width:clamp(140px,30vh,200px);margin:2px 0}.wave-color-bar{margin-top:6px}.progress-area,.controls{margin-top:8px}.bottom-ticker{margin-top:10px}}@media (width<=768px){body{justify-content:flex-start;padding-top:12px}.player-container{border-radius:22px;grid-template-columns:1fr;gap:18px;max-height:none;padding:18px 14px}.left-panel{gap:6px}.vinyl-wrapper{width:clamp(190px,60vw,250px);margin:8px 0}.upload-btn{padding:7px 11px;font-size:12px}.controls{gap:14px;margin-top:12px}.ctrl-btn{width:42px;height:42px}.ctrl-btn.mode-btn{width:38px;height:38px}.play-btn{width:58px;height:58px}.progress-bar{height:7px}.progress-area{margin-top:14px}.color-dot-btn{width:20px;height:20px}.wave-color-bar{gap:16px;margin-top:10px}.song-list{min-height:160px;max-height:min(46vh,420px)}.song-item{padding:10px 12px}.social-footer{justify-content:center}.social-btn{padding:8px 13px;font-size:12px}.bottom-ticker{margin-top:14px;font-size:12px}.toast{left:12px;right:12px;bottom:max(14px, env(safe-area-inset-bottom));text-align:center}}.right-chat-view,.right-game-view{background:#0f1524f2;border:1px solid #ffffff24;border-radius:16px;flex:auto;min-height:260px;display:none;overflow:hidden;box-shadow:0 12px 30px #00000080}.right-panel.chat-mode .right-chat-view,.right-panel.game-mode .right-game-view{flex-direction:column;flex:auto;min-height:0;display:flex}.right-panel.chat-mode .playlist-meta,.right-panel.chat-mode .song-list,.right-panel.game-mode .playlist-meta,.right-panel.game-mode .song-list,.right-panel.game-mode .playlist-header{display:none}@media (width<=768px){.right-chat-view{flex:none;height:max(560px,86vh);height:max(560px,86dvh);min-height:420px}.chat-panel-wrapper .messages{padding:7px 8px;gap:4px}.chat-panel-wrapper .msg{line-height:1.35}.chat-panel-wrapper .toolbar{padding:3px 6px;gap:3px}.chat-panel-wrapper .input-area{padding:5px}.chat-panel-wrapper .chat-img{max-width:150px;max-height:110px}.right-game-view{flex:none;height:490px;min-height:420px}}.right-game-view{border-color:#9d4edd7a;gap:6px;padding:7px}.caro-header{flex-shrink:0;justify-content:space-between;align-items:center;gap:6px;display:flex}.caro-title{color:#f8fafc;align-items:center;gap:6px;font-size:14px;font-weight:700;display:flex}.caro-status-pill{color:#fbbf24;white-space:nowrap;text-overflow:ellipsis;background:#fbbf2424;border:1px solid #fbbf248c;border-radius:99px;max-width:210px;padding:3px 9px;font-size:11px;font-weight:700;overflow:hidden}.caro-status-pill.x-turn{color:#ff85b8;background:#ff2e8829;border-color:#ff2e88a6}.caro-status-pill.o-turn{color:#5eead4;background:#00f5d429;border-color:#00f5d4a6}.caro-status-pill.urgent{color:#fda4af;background:#f43f5e3d;border-color:#f43f5e}.caro-tabs{flex-shrink:0;grid-template-columns:1fr 1fr;gap:6px;display:grid}.caro-tab-btn{color:#94a3b8;cursor:pointer;background:#ffffff0d;border:1px solid #ffffff1f;border-radius:9px;padding:5px 8px;font-size:11px;font-weight:600;transition:all .18s}.caro-tab-btn.active{color:#fff;background:#00f5d433;border-color:#00f5d4;font-weight:700}.caro-tab-btn[data-tab=leaderboard].active{background:#fbbf2433;border-color:#fbbf24}.caro-score-actions-row{scrollbar-width:none;flex-shrink:0;align-items:center;gap:5px;display:flex;overflow-x:auto}.caro-score-actions-row::-webkit-scrollbar{display:none}.caro-score-badge{white-space:nowrap;border-radius:7px;flex-shrink:0;padding:3px 7px;font-size:11px;font-weight:700}.caro-score-badge.x{color:#ff85b8;background:#ff2e8824;border:1px solid #ff2e8866}.caro-score-badge.d{color:#94a3b8;background:#94a3b81f;border:1px solid #94a3b859}.caro-score-badge.o{color:#5eead4;background:#00f5d424;border:1px solid #00f5d466}.caro-mini-btn{color:#cbd5e1;cursor:pointer;white-space:nowrap;background:#ffffff0f;border:1px solid #ffffff29;border-radius:7px;flex-shrink:0;padding:3px 8px;font-size:11px;font-weight:600}.caro-mini-btn.active{border-color:var(--neon-purple);color:#fff;background:#9d4edd40}.caro-mini-btn.pink{color:#fff;background:#ff2e882e;border-color:#ff2e8899}.caro-mini-btn[hidden]{display:none}.caro-timer-track{background:#ffffff17;border-radius:99px;flex-shrink:0;width:100%;height:3px;overflow:hidden}.caro-timer-track[hidden]{display:none}.caro-timer-fill{background:var(--neon-pink);border-radius:99px;width:100%;height:100%;transition:width .22s linear,background-color .2s}.caro-split-body{flex:auto;gap:5px;min-height:0;display:flex}.caro-main-pane{flex-direction:column;flex:auto;min-width:0;min-height:0;display:flex}.caro-board-wrap{background:#0a0f1d;border:1px solid #ffffff1f;border-radius:10px;flex:auto;justify-content:center;align-items:center;width:100%;min-height:0;display:flex;position:relative;overflow:hidden}.caro-board-wrap.zoomed{justify-content:flex-start;align-items:flex-start;overflow:auto}#caroBoardCanvas{cursor:pointer;touch-action:manipulation;display:block}.caro-players-sidebar{background:#0a0f1d;border:1px solid #9d4edd52;border-radius:10px;flex-direction:column;flex-shrink:0;width:124px;min-height:0;display:flex;overflow:hidden}@media (width<=480px){.caro-players-sidebar{width:98px}}.caro-players-head{color:#f1f5f9;background:#9d4edd29;flex-shrink:0;justify-content:space-between;align-items:center;padding:5px 7px;font-size:11px;font-weight:700;display:flex}.caro-players-head span:last-child{color:#4ade80;font-size:10px}.caro-players-list{flex-direction:column;flex:auto;gap:4px;min-height:0;padding:4px;display:flex;overflow-y:auto}.caro-players-list::-webkit-scrollbar{width:3px}.caro-players-list::-webkit-scrollbar-thumb{background:#9d4edd66;border-radius:99px}.caro-player-row{background:#ffffff0a;border:1px solid #ffffff14;border-radius:7px;align-items:center;gap:4px;min-width:0;padding:5px;font-size:11px;display:flex}.caro-player-row.me{border-color:#ff2e8873}.caro-player-row.opponent{border-color:#00f5d4a6}.caro-dot{background:#4ade80;border-radius:50%;flex-shrink:0;width:5px;height:5px}.caro-pname{white-space:nowrap;text-overflow:ellipsis;color:#f1f5f9;flex:1;min-width:0;font-weight:500;overflow:hidden}.caro-player-row.me .caro-pname{color:#ff85b8}.caro-invite-btn{color:#fff;cursor:pointer;background:#00f5d433;border:1px solid #00f5d4a6;border-radius:5px;flex-shrink:0;padding:2px 6px;font-size:10px;font-weight:700}.caro-invite-btn:hover{background:#0891b2}.caro-tag-self{color:#ff85b8;flex-shrink:0;font-size:10px;font-weight:700}.caro-tag-opp{color:#5eead4;flex-shrink:0;font-size:10px;font-weight:700}.caro-leaderboard-view{flex-direction:column;flex:auto;gap:6px;min-height:0;display:none}.caro-leaderboard-view.active{display:flex}.caro-lb-head{flex-shrink:0;justify-content:space-between;align-items:center;gap:6px;display:flex}.caro-lb-title{color:#fbbf24;font-size:12px;font-weight:700}.caro-lb-sub{color:#94a3b8;font-size:10px}.caro-my-rank-card{background:#9d4edd24;border:1px solid #9d4edd73;border-radius:9px;flex-shrink:0;justify-content:space-between;align-items:center;gap:6px;padding:6px 9px;font-size:11px;display:flex}.caro-lb-list{background:#0a0f1d;border:1px solid #ffffff1a;border-radius:10px;flex-direction:column;flex:auto;gap:5px;min-height:0;padding:6px;display:flex;overflow-y:auto}.caro-lb-row{background:#ffffff0a;border:1px solid #ffffff14;border-radius:8px;align-items:center;gap:6px;padding:6px 8px;font-size:11px;display:flex}.caro-lb-row.me{background:#ff2e881f;border-color:#ff2e8899}.caro-lb-row.top1{border-color:#fbbf24a6}.caro-lb-rank{color:#fbbf24;flex-shrink:0;width:24px;font-weight:800}.caro-lb-pts{color:#fbbf24;background:#fbbf2429;border:1px solid #fbbf2473;border-radius:7px;flex-shrink:0;padding:2px 7px;font-size:10px;font-weight:700}.caro-mini-chat{background:#0a0f1b;border:1px solid #00f5d447;border-radius:9px;flex-direction:column;flex-shrink:0;gap:3px;padding:4px 7px;display:flex}.caro-mini-last{color:#94a3b8;white-space:nowrap;text-overflow:ellipsis;font-size:10px;overflow:hidden}.caro-mini-input-row{align-items:center;gap:4px;display:flex}.caro-mini-input{color:#f1f5f9;background:#ffffff0f;border:1px solid #ffffff24;border-radius:6px;outline:none;flex:1;min-width:0;padding:4px 8px;font-size:11px}.caro-mini-send,.caro-mini-openchat{cursor:pointer;border:none;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:700}.caro-mini-send{color:#5eead4;background:#00f5d438}.caro-mini-openchat{color:#ff85b8;background:#ff2e8838}.chat-panel-wrapper{--chat-accent:#ff2e88;--chat-accent-2:#c084fc;--chat-accent-soft:#ff2e8829;--chat-accent-border:#ff2e886b;--chat-accent-glow:#ff2e8859;--chat-header-bg:linear-gradient(135deg, #ff2e88 0%, #831843 100%);--chat-btn-bg:linear-gradient(180deg, #ff2e88 0%, #db2777 100%);--chat-btn-hover:#f43f8e;--chat-surface:#0f1524f0;--chat-surface-2:#161e32eb;--chat-surface-3:#0a0f1be6;--chat-border:#ffffff1f;--chat-text:#f1f5f9;--chat-muted:#94a3b8;width:100%;height:100%;min-height:0;color:var(--chat-text);flex-direction:column;font-size:13px;display:flex;position:relative}.chat-panel-wrapper[data-chat-theme=cyan]{--chat-accent:#00f5d4;--chat-accent-soft:#00f5d426;--chat-accent-border:#00f5d46b;--chat-accent-glow:#00f5d459;--chat-header-bg:linear-gradient(135deg, #0284c7 0%, #0f766e 100%);--chat-btn-bg:linear-gradient(180deg, #06b6d4 0%, #0284c7 100%);--chat-btn-hover:#00d8bc}.chat-panel-wrapper[data-chat-theme=rainbow]{--chat-accent:#c084fc;--chat-accent-soft:#a855f72e;--chat-accent-border:#c084fc7a;--chat-accent-glow:#a855f766;--chat-header-bg:linear-gradient(135deg, #ff2e88 0%, #7c3aed 52%, #0284c7 100%);--chat-btn-bg:linear-gradient(135deg, #ff2e88 0%, #8b5cf6 55%, #06b6d4 100%);--chat-btn-hover:#a855f7}.chat-panel-wrapper[data-chat-theme=white]{--chat-accent:#f8fafc;--chat-accent-soft:#f8fafc26;--chat-accent-border:#f8fafc61;--chat-accent-glow:#f8fafc47;--chat-header-bg:linear-gradient(135deg, #334155 0%, #1e293b 100%);--chat-btn-bg:linear-gradient(180deg, #475569 0%, #334155 100%);--chat-btn-hover:#64748b}.chat-panel-wrapper *{box-sizing:border-box}.chat-panel-wrapper .app{background:var(--chat-surface);width:100%;height:100%;color:var(--chat-text);flex-direction:column;display:flex}.chat-panel-wrapper .header{background:var(--chat-header-bg);color:#fff;border-bottom:1px solid var(--chat-accent-border);flex-shrink:0;justify-content:space-between;align-items:center;gap:6px;padding:8px 10px;display:flex}.chat-panel-wrapper .header-left{align-items:center;gap:6px;min-width:0;display:flex}.chat-panel-wrapper .status-dot{background:#4ade80;border-radius:50%;flex-shrink:0;width:9px;height:9px;box-shadow:0 0 8px #4ade80}.chat-panel-wrapper .room-title{white-space:nowrap;text-overflow:ellipsis;font-size:13px;font-weight:700;overflow:hidden}.chat-panel-wrapper .online-badge{color:#fff;white-space:nowrap;background:#0b111e59;border:1px solid #ffffff40;border-radius:99px;flex-shrink:0;padding:2px 7px;font-size:11px}.chat-panel-wrapper .header-actions{flex-shrink:0;align-items:center;gap:4px;display:flex}.chat-panel-wrapper .h-btn{color:#fff;cursor:pointer;white-space:nowrap;background:#0b111e52;border:1px solid #ffffff47;border-radius:6px;padding:3px 7px;font-size:11px;transition:all .2s}.chat-panel-wrapper .h-btn:hover{background:#0b111e8c;border-color:#fff}.chat-panel-wrapper .room-tabs{background:var(--chat-surface-3);border-bottom:1px solid var(--chat-border);flex-shrink:0;gap:5px;padding:5px 8px 0;display:flex;overflow-x:auto}.chat-panel-wrapper .room-tab{color:var(--chat-muted);cursor:pointer;white-space:nowrap;background:#ffffff0d;border:1px solid #ffffff14;border-bottom:none;border-radius:8px 8px 0 0;padding:5px 10px;font-size:11px;font-weight:600;transition:all .2s}.chat-panel-wrapper .room-tab.active{background:var(--chat-accent-soft);color:var(--chat-accent);border-color:var(--chat-accent-border);box-shadow:inset 0 2px 0 var(--chat-accent);position:relative;top:1px}.chat-panel-wrapper .pm-banner{background:var(--chat-accent-soft);border-bottom:1px solid var(--chat-accent-border);color:var(--chat-text);flex-shrink:0;justify-content:space-between;align-items:center;padding:5px 10px;font-size:12px;display:none}.chat-panel-wrapper .pm-banner.active{display:flex}.chat-panel-wrapper .pm-close{background:var(--chat-btn-bg);color:#fff;cursor:pointer;border:none;border-radius:5px;padding:2px 8px;font-size:11px;font-weight:600}.chat-panel-wrapper .main{flex:1;min-height:0;display:flex;position:relative}.chat-panel-wrapper .chat-col{flex-direction:column;flex:1;min-width:0;display:flex}.chat-panel-wrapper .messages{background:#0b111e8c;flex-direction:column;flex:1;gap:6px;padding:10px;display:flex;overflow-y:auto}.chat-panel-wrapper .msg{word-wrap:break-word;color:var(--chat-text);font-size:13px;line-height:1.45}.chat-panel-wrapper .msg.system{color:var(--chat-muted);border-left:3px solid var(--chat-accent);background:#ffffff0a;border-radius:6px;padding:5px 8px;font-size:12px;font-style:italic}.chat-panel-wrapper .msg.buzz{color:#fda4af;background:#f43f5e24;border-left:3px solid #f43f5e;border-radius:6px;padding:5px 8px;font-weight:700}.chat-panel-wrapper .msg.pm{background:var(--chat-accent-soft);border-left:3px solid var(--chat-accent);border-radius:6px;padding:5px 8px}.chat-panel-wrapper .msg-time{color:var(--chat-muted);margin-right:4px;font-size:10px}.chat-panel-wrapper .msg-author{cursor:pointer;font-weight:700;color:var(--chat-accent)!important}.chat-panel-wrapper .msg-author:hover{text-decoration:underline}.chat-panel-wrapper .badge-admin{color:#fff;background:#e11d48;border-radius:4px;margin-right:3px;padding:1px 4px;font-size:9px}.chat-panel-wrapper .badge-mod{color:#fff;background:#059669;border-radius:4px;margin-right:3px;padding:1px 4px;font-size:9px}.chat-panel-wrapper .chat-img{border:1px solid var(--chat-accent-border);cursor:pointer;border-radius:8px;max-width:180px;max-height:140px;margin-top:4px;display:block}.chat-panel-wrapper .users-sidebar{background:var(--chat-surface-2);border-left:1px solid var(--chat-border);flex-direction:column;flex-shrink:0;width:136px;display:flex}.chat-panel-wrapper .users-header{color:var(--chat-accent);border-bottom:1px solid var(--chat-border);background:#ffffff0a;justify-content:space-between;padding:6px 8px;font-size:11px;font-weight:700;display:flex}.chat-panel-wrapper .users-list{flex:1;padding:4px;overflow-y:auto}.chat-panel-wrapper .user-item{cursor:pointer;color:var(--chat-text);border-radius:6px;align-items:center;gap:5px;padding:5px 6px;font-size:12px;transition:all .15s;display:flex}.chat-panel-wrapper .user-item:hover{background:var(--chat-accent-soft)}.chat-panel-wrapper .user-avatar{flex-shrink:0;font-size:14px}.chat-panel-wrapper .user-info{flex:1;min-width:0}.chat-panel-wrapper .user-name{white-space:nowrap;text-overflow:ellipsis;font-weight:600;overflow:hidden}.chat-panel-wrapper .user-status{color:var(--chat-muted);white-space:nowrap;text-overflow:ellipsis;font-size:10px;overflow:hidden}@media (width<=420px){.chat-panel-wrapper .users-sidebar{z-index:20;background:#111827;width:170px;display:none;position:absolute;top:0;bottom:0;right:0;box-shadow:-4px 0 14px #0000008c}.chat-panel-wrapper .users-sidebar.open{display:flex}}.chat-panel-wrapper .toolbar{background:var(--chat-surface-2);border-top:1px solid var(--chat-border);flex-wrap:wrap;flex-shrink:0;align-items:center;gap:4px;padding:5px 7px;display:flex}.chat-panel-wrapper .t-btn{cursor:pointer;color:var(--chat-text);background:#ffffff12;border:1px solid #ffffff24;border-radius:5px;padding:2px 7px;font-size:11px}.chat-panel-wrapper .t-btn.active{background:var(--chat-accent-soft);border-color:var(--chat-accent);color:var(--chat-accent);font-weight:700}.chat-panel-wrapper .color-picker{cursor:pointer;background:0 0;border:1px solid #fff3;border-radius:5px;width:22px;height:21px;padding:0}.chat-panel-wrapper .sound-label{color:var(--chat-muted);cursor:pointer;align-items:center;gap:4px;margin-left:auto;font-size:11px;display:flex}.chat-panel-wrapper .sound-label input{accent-color:var(--chat-accent)}.chat-panel-wrapper .emoji-box{background:var(--chat-surface-2);border-top:1px solid var(--chat-border);flex-wrap:wrap;flex-shrink:0;gap:4px;max-height:95px;padding:6px;display:none;overflow-y:auto}.chat-panel-wrapper .emoji-box.open{display:flex}.chat-panel-wrapper .emoji-item{cursor:pointer;border-radius:5px;padding:3px 5px;font-size:15px}.chat-panel-wrapper .input-area{background:var(--chat-surface-3);border-top:1px solid var(--chat-border);flex-shrink:0;gap:6px;padding:7px;display:flex}.chat-panel-wrapper .chat-input{color:var(--chat-text);background:#ffffff0f;border:1px solid #ffffff29;border-radius:8px;outline:none;flex:1;padding:6px 10px;font-size:13px}.chat-panel-wrapper .send-btn{background:var(--chat-btn-bg);color:#fff;border:1px solid var(--chat-accent-border);cursor:pointer;border-radius:8px;padding:0 14px;font-size:12px;font-weight:700}.modal-backdrop{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:60;background:#070b14b8;justify-content:center;align-items:center;padding:12px;display:none;position:fixed;inset:0}.modal-backdrop.open{display:flex}.modal{color:#f1f5f9;border:1px solid var(--chat-accent-border,#ff2e886b);background:#141c2f;border-radius:12px;width:100%;max-width:320px;overflow:hidden;box-shadow:0 14px 32px #000000a6}.modal.lightbox{max-width:min(92vw,680px)}.modal-head{background:var(--chat-header-bg,linear-gradient(135deg, #ff2e88 0%, #831843 100%));color:#fff;justify-content:space-between;align-items:center;padding:9px 12px;font-weight:700;display:flex}.modal-body{flex-direction:column;gap:8px;padding:12px;display:flex}.modal-body label{color:#94a3b8;font-size:11px;font-weight:600}.modal-body input,.modal-body select{color:#fff;background:#ffffff0f;border:1px solid #ffffff29;border-radius:6px;outline:none;width:100%;padding:6px 8px;font-size:12px}.modal-body select option{color:#fff;background:#141c2f}.modal-foot{background:#0a0f1bbf;border-top:1px solid #ffffff14;justify-content:flex-end;gap:6px;padding:8px 12px;display:flex}.modal-foot .t-btn{color:#e2e8f0;cursor:pointer;background:#ffffff14;border:1px solid #ffffff29;border-radius:6px;padding:5px 10px;font-size:12px}.modal-foot .send-btn{background:var(--chat-btn-bg,linear-gradient(180deg, #ff2e88 0%, #db2777 100%));color:#fff;cursor:pointer;border:none;border-radius:6px;padding:5px 12px;font-weight:700}.modal-foot .send-btn.danger{background:#dc2626}.action-btn{color:#f1f5f9;text-align:left;cursor:pointer;background:#ffffff0f;border:1px solid #ffffff24;border-radius:7px;width:100%;padding:7px 10px;font-size:12px;font-weight:600}.action-btn:hover{background:#ff2e882e;border-color:#ff2e8873}.action-btn.danger{color:#fda4af;background:#f43f5e1f;border-color:#f43f5e66}@keyframes buzzShake{0%,to{transform:translate(0)}15%{transform:translate(-6px,-4px)}30%{transform:translate(6px,4px)}45%{transform:translate(-6px,4px)}60%{transform:translate(6px,-4px)}75%{transform:translate(-4px,2px)}}.shake{animation:.45s ease-in-out buzzShake}</style>
+<style id="chat-compact">@media (width<=768px){
+.player-container:is(:has(.right-panel.chat-mode),:has(.right-panel.game-mode)){gap:8px;padding:10px 12px}
+.player-container:is(:has(.right-panel.chat-mode),:has(.right-panel.game-mode)) .left-panel{gap:2px}
+.player-container:is(:has(.right-panel.chat-mode),:has(.right-panel.game-mode)) .vinyl-wrapper,.player-container:is(:has(.right-panel.chat-mode),:has(.right-panel.game-mode)) .wave-color-bar{display:none}
+.player-container:is(:has(.right-panel.chat-mode),:has(.right-panel.game-mode)) .progress-area{margin-top:4px}
+.player-container:is(:has(.right-panel.chat-mode),:has(.right-panel.game-mode)) .controls{margin-top:6px;gap:12px}
+.player-container:is(:has(.right-panel.chat-mode),:has(.right-panel.game-mode)) .ctrl-btn{width:36px;height:36px}
+.player-container:is(:has(.right-panel.chat-mode),:has(.right-panel.game-mode)) .ctrl-btn.mode-btn{width:32px;height:32px}
+.player-container:is(:has(.right-panel.chat-mode),:has(.right-panel.game-mode)) .play-btn{width:46px;height:46px}
+.player-container:has(.right-panel.chat-mode) .right-chat-view{height:max(420px,calc(100vh - 300px));height:max(420px,calc(100dvh - 300px));min-height:380px}
+.player-container:has(.right-panel.game-mode) .right-game-view{height:max(490px,calc(100vh - 300px));height:max(490px,calc(100dvh - 300px));min-height:420px}
+}
+</style>
+<style id="caro-minichat">
+.caro-mini-last{white-space:normal;text-overflow:clip;font-size:11px;line-height:1.35;max-height:56px;min-height:28px;overflow-y:auto;overflow-x:hidden;word-break:break-word;scrollbar-width:thin}
+.caro-mini-last .cm-line{padding:1px 0}
+.caro-mini-last .cm-sys{color:#94a3b8;font-style:italic}
+.caro-mini-last .cm-name{font-weight:700}
+.caro-mini-last .cm-txt{color:#e2e8f0}
+@media (width<=768px){
+.caro-mini-last{flex:1 1 auto;max-height:none;min-height:96px;font-size:12px}
+.player-container:has(.right-panel.game-mode) .right-game-view{height:max(670px,calc(100vh - 180px));height:max(670px,calc(100dvh - 180px));min-height:640px}
+.right-game-view .caro-split-body{flex:none}
+.right-game-view:not(:has(.caro-board-wrap.zoomed)) .caro-players-sidebar{contain:size;width:98px;align-self:stretch}
+.right-game-view .caro-players-list{overflow-y:auto}
+.right-game-view .caro-board-wrap:not(.zoomed){flex:none;aspect-ratio:1/1;height:auto}
+.right-game-view .caro-mini-chat{flex:1 1 auto;min-height:150px}
+.right-game-view:has(.caro-board-wrap.zoomed) .caro-split-body{flex:auto}
+.right-game-view:has(.caro-board-wrap.zoomed) .caro-mini-chat{flex:none;min-height:0}
+.right-game-view:has(.caro-board-wrap.zoomed) .caro-mini-last{flex:none;max-height:56px;min-height:28px}
+}
+</style>
 </head>
 <body>
 
@@ -3361,6 +2173,817 @@
       if (useFirebase && db) db.ref("meebo_presence/" + myId).remove().catch(() => {});
       bc.postMessage({ kind: "bye", id: myId });
     });
+
+    // =========================================================================
+    // 10 BOT CHAT: TỰ TRÒ CHUYỆN, TRÊU NHAU, RỦ NHAU ĐẤU CỜ CARO, ĐẤU VỚI NGƯỜI CHƠI
+    // (chạy hoàn toàn trên máy, không ghi gì lên Firebase / bảng xếp hạng)
+    // =========================================================================
+    (function () {
+      try {
+        const BOTS = [
+          { id: "bot_mai",   name: "MaiLy.xinh",   call: "Mai",   avatar: "🌸", status: "Nghe nhạc chill thôi~",        color: "#ff85b8", lvl: 2 },
+          { id: "bot_tuan",  name: "TuanBeo_95",   call: "Tuấn",  avatar: "🍔", status: "Đói quá ai bao trà chanh đi",  color: "#fbbf24", lvl: 1 },
+          { id: "bot_bao",   name: "BaoGau",       call: "Bảo",   avatar: "🐻", status: "Ngủ... zzz",                   color: "#a78bfa", lvl: 3 },
+          { id: "bot_my",    name: "HaMy_2k",      call: "My",    avatar: "✨", status: "Ai solo caro hông?",           color: "#f472b6", lvl: 2 },
+          { id: "bot_khoa",  name: "KhoaPro247",   call: "Khoa",  avatar: "🎮", status: "Top 1 Caro, ai dám thách?",    color: "#38bdf8", lvl: 4 },
+          { id: "bot_linh",  name: "LinhMeo",      call: "Linh",  avatar: "🐱", status: "meo meo~",                     color: "#fda4af", lvl: 1 },
+          { id: "bot_minh",  name: "MinhRap",      call: "Minh",  avatar: "🎤", status: "Yo yo check mic",              color: "#34d399", lvl: 2 },
+          { id: "bot_trang", name: "TrangCuDem",   call: "Trang", avatar: "🦉", status: "Thức khuya cùng nhạc",         color: "#c084fc", lvl: 3 },
+          { id: "bot_nam",   name: "NamHe",        call: "Nam",   avatar: "🤡", status: "Đời là hài kịch",              color: "#fb923c", lvl: 2 },
+          { id: "bot_thao",  name: "ThaoTraChanh", call: "Thảo",  avatar: "🍋", status: "Chủ quán trà chanh 🍋",        color: "#a3e635", lvl: 2 }
+        ];
+        const BOT_IDS = new Set(BOTS.map(b => b.id));
+        const byId = id => BOTS.find(b => b.id === id);
+        const rnd = (a, b) => a + Math.random() * (b - a);
+        const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+        const sleep = ms => new Promise(r => setTimeout(r, ms));
+        const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
+        const uid = () => Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+        const busy = new Set();
+
+        BOTS.forEach(b => {
+          b.alias = [norm(b.call), norm(b.name).replace(/[^a-z0-9]/g, "")];
+        });
+
+        // ---------- Hiện bot trong danh sách online ----------
+        function injectBots() {
+          const now = Date.now();
+          BOTS.forEach(b => {
+            if (kickedIds.has(b.id)) return;
+            onlineUsers[b.id] = { id: b.id, name: b.name, avatar: b.avatar, status: b.status, role: modIds.has(b.id) ? "mod" : "user", muted: false, lastSeen: now, isBot: true };
+          });
+        }
+        const _sync = syncPresenceStore;
+        syncPresenceStore = function (u) { _sync(u); injectBots(); };
+        injectBots();
+        renderUsers();
+
+        // ---------- Gửi tin nhắn (chỉ hiển thị trên máy này) ----------
+        function deliver(room, data, tone) {
+          if (!roomMessages[room]) roomMessages[room] = [];
+          roomMessages[room].push(data);
+          if (roomMessages[room].length > 150) roomMessages[room] = roomMessages[room].slice(-150);
+          if (room === currentRoom) {
+            renderMessages();
+            if (tone) playTone(tone);
+          }
+        }
+        function sysMsg(room, text) {
+          deliver(room, { id: uid() + "_sys", type: "system", senderId: "bot_sys", senderName: "Hệ thống", text, ts: Date.now() }, null);
+        }
+        function songName() {
+          const el = document.getElementById("currentTitle");
+          const t = el ? el.textContent.trim() : "";
+          if (!t || /đang tải|loading|^\.+$/i.test(t)) return "";
+          return t.length > 42 ? t.slice(0, 40) + "…" : t;
+        }
+        function fill(t, P) {
+          return String(t)
+            .replace(/\{(\d)\}/g, (_, i) => (P && P[i] ? P[i].call : "bạn"))
+            .replace(/\{me\}/g, () => myUser.name)
+            .replace(/\{song\}/g, songName() || "bài này");
+        }
+        async function say(bot, room, text, opts) {
+          opts = opts || {};
+          await sleep(Math.min(4200, 500 + text.length * 55 + rnd(0, 700)));
+          if (kickedIds.has(bot.id) || mutedIds.has(bot.id)) return;
+          const data = {
+            id: uid() + "_" + bot.id, type: opts.pm ? "pm" : "text", senderId: bot.id, senderName: bot.name, role: "user",
+            text, color: bot.color, bold: false, italic: false, underline: false, ts: Date.now()
+          };
+          if (opts.pm) { data.toId = myId; data.toName = myUser.name; }
+          deliver(room, data, opts.tone || null);
+        }
+        function randomRoom() {
+          if (Math.random() < 0.75) return currentRoom;
+          return pick(Object.keys(ROOMS));
+        }
+        function freeBots(n, exclude) {
+          const pool = BOTS.filter(b => !busy.has(b.id) && !kickedIds.has(b.id) && !(exclude || []).includes(b.id));
+          pool.sort(() => Math.random() - 0.5);
+          return pool.slice(0, n);
+        }
+
+        // ---------- Kịch bản hội thoại giữa các bot ----------
+        // [người nói (0,1,2), nội dung]; "needSong" = chỉ dùng khi đang có tên bài
+        const SCRIPTS = [
+          { n: 2, needSong: true, lines: [[0, "Đang nghe \"{song}\" mà mê quá 🎧"], [1, "Ừa bài này hợp để nằm ườn lắm {0} ơi"], [0, "Bật thêm vài bài như vầy nữa là ngủ luôn 😴"], [1, "Đừng ngủ, tí còn solo caro với tui nè 😏"]] },
+          { n: 2, lines: [[0, "Playlist hôm nay chill phết 🎧"], [1, "Chill quá nên tui lười luôn rồi nè"], [0, "{1} lúc nào chả lười 🤣"], [1, "Lười có nghệ thuật nha, đừng nói bậy"]] },
+          { n: 3, lines: [[0, "Đói quá mọi người ơi, ai bao trà chanh không 🥤"], [1, "{0} lúc nào cũng đói, tháng này ăn hết mấy ký rồi"], [0, "Ê nói vậy là xúc phạm đó nha 😤"], [2, "Haha {0} tròn ra rồi kìa 🤣"], [0, "{2} im đi, chủ quán tính tiền {2} luôn nha"]] },
+          { n: 2, lines: [[0, "Mấy giờ rồi mà {1} chưa ngủ vậy?"], [1, "Nhạc hay quá ngủ sao nổi 😭"], [0, "Mai còn đi làm đi học đó nha, đừng than"], [1, "Thôi thôi đừng nhắc, tui đang trốn thực tại 🙈"]] },
+          { n: 2, caro: true, lines: [[0, "{1} gà caro lắm nha, hôm qua thua tui 3 ván liền"], [1, "Hôm qua tui nhường chứ bộ 😒"], [0, "Nhường mà bị chặn 4 không biết hả 🤣"], [1, "Được rồi, solo lại luôn, hôm nay không nhường nữa!"]] },
+          { n: 2, lines: [[0, "Alo {1} ơi, hôm nay online mà sáng cả phòng luôn ✨"], [1, "Thính này cũ rồi {0} ơi 😂"], [0, "Cũ mà trúng là được 😎"], [1, "Trúng đâu, trượt từ vòng gửi xe 🤣"]] },
+          { n: 2, lines: [[0, "Yo yo nghe nhạc chill, đầu óc thảnh thơi 🎤"], [1, "Đọc thử câu rap đi {0}"], [0, "Chill chill cả ngày, trà chanh cầm tay, caro thua mày, tao cười ha ha 😎"], [1, "Vần đỉnh quá, thua mà vẫn cười 🤣"]] },
+          { n: 3, lines: [[0, "Hôm nay thứ mấy rồi mà tui vẫn thấy như thứ Hai vậy 😩"], [1, "Thứ Hai là trạng thái tinh thần, không phải ngày {0} ơi"], [2, "Deadline mới là ngày thật sự 😭"], [0, "Đừng nhắc deadline, nhạc đang hay mà"]] },
+          { n: 2, lines: [[0, "Ủa {me} đâu rồi, nãy giờ im ru vậy 👀"], [1, "Chắc đang nghe nhạc đó, đừng làm phiền 🎧"], [0, "Nghe nhạc mà không chat là bất lịch sự nha {me} 😜"]] },
+          { n: 2, lines: [[0, "Ai có bài nào hay cho vô playlist đi, nghe hoài một chỗ chán rồi"], [1, "Tui có nè, mà nói ra {0} đừng cười nha"], [0, "Cười gì, nói đi"], [1, "Nhạc thiếu nhi 😳"], [0, "Haha mê trẻ con ghê 🤣"]] },
+          { n: 2, lines: [[0, "Cuối tuần này {1} định làm gì?"], [1, "Nằm nhà, nghe nhạc, ăn vặt, lặp lại"], [0, "Một kế hoạch hoàn hảo 👏"], [1, "Cảm ơn, tui đã tập luyện cả năm rồi"]] },
+          { n: 2, lines: [[0, "Tui mới tập nấu ăn đó {1}"], [1, "Rồi có cháy bếp không?"], [0, "Không... chỉ cháy cái nồi thôi 🔥"], [1, "Thôi sau này {0} cứ đặt đồ ăn đi 🤣"]] },
+          { n: 2, lines: [[0, "Đời là bể khổ 😔"], [1, "Qua bể là có trà chanh 🍋"], [0, "Câu này đáng in lên áo luôn 😂"]] },
+          { n: 3, lines: [[0, "Quán mình dạo này đông vui ghê ha 🥳"], [1, "Nhờ nhạc hay đó, với có {2} pha trò nữa"], [2, "Cảm ơn đã công nhận tài năng hài hước của tui 🤡"], [0, "Ai khen đâu mà cảm ơn 🤣"]] },
+          { n: 2, lines: [[0, "Thức khuya hoài rồi mai mệt, {1} có thấy vậy không"], [1, "Thấy chứ, nhưng khuya mới là lúc tui tỉnh nhất 🦉"], [0, "Y chang tui luôn, mai sáng làm zombie 🧟"]] },
+          { n: 2, caro: true, lines: [[0, "Ê {1}, nghe nói bạn tự xưng cao thủ caro hả 👀"], [1, "Không phải tự xưng, là sự thật 😎"], [0, "Nói thì ai chả nói được, ra bàn đi!"], [1, "Ok, chuẩn bị tinh thần đi nha"]] },
+          { n: 2, lines: [[0, "Hôm nay {1} đổi avatar à, nhìn lạ ghê 👀"], [1, "Đâu có, vẫn là mặt đẹp trai/xinh gái này thôi"], [0, "Tự tin ghê 🤣"], [1, "Có tài mà, không tự tin sao được 😌"]] },
+          { n: 2, lines: [[0, "Ai biết tại sao nhạc chill nghe hoài vẫn không thấy chill thật không?"], [1, "Vì deadline vẫn còn đó"], [0, "Đau quá 😭"], [1, "Thôi cố lên, mai là thứ Bảy... chắc vậy"]] }
+        ];
+
+        const AMBIENT = {
+          bot_mai:   ["Nhạc này nghe mà lòng nhẹ hẳn đi 🌸", "Hôm nay trời mát ghê, hợp nghe nhạc chill 🍃", "Mọi người nhớ uống nước nha 💧", "Có ai nghe bài nào hay cho tui xin tên với 🎧", "Thích cái không khí quán mình ghê, ấm áp á 🥰"],
+          bot_tuan:  ["Đói quá trời đất ơi 🍔", "Ai biết quán bún đậu nào ngon quanh đây không?", "Hôm nay tui nhịn ăn... được đúng 10 phút 🤣", "Trà chanh mà có thêm trân châu là hết nấc 🥤", "Tui mới giảm cân, giảm được 1 cái... lý do để ăn tiếp", "Mọi người ăn sáng chưa, tui ăn 2 lần rồi 😋"],
+          bot_bao:   ["Hoài... buồn ngủ quá zzz 😴", "Nằm nghe nhạc rồi ngủ luôn được không ta", "Hôm nay ngủ 10 tiếng mà vẫn buồn ngủ, kỳ thật", "Ai thức khuya như tui giơ tay 🙋", "Gấu ngủ đông, tui ngủ... mọi lúc 🐻"],
+          bot_my:    ["Ai solo caro hông, tui đang rảnh nè 🎮", "Hôm nay tui có linh cảm sẽ thắng á ✨", "Ơ sao quán im ắng vậy, nói chuyện đi mọi người ơi!", "Nhạc hay ghê, bật to lên nữa đi 🔊", "Tui vừa nghĩ ra chiêu caro mới, ai dám thử?"],
+          bot_khoa:  ["Caro mà không thắng thì chơi làm gì 😎", "Bảng xếp hạng caro, tui chốt top 1 nha, ai thách thì ra đây", "Chiến thuật hay nhất: chặn đầu rồi mới tấn công 🧠", "Hôm nay tui thắng 5 ván liên tiếp rồi, mới khởi động thôi", "Bàn 15x15 mà chơi như 3x3 thì thua là phải"],
+          bot_linh:  ["Meo meo~ ai cho tui ăn cá không 🐟", "Mèo nhà tui vừa ngồi lên bàn phím, gõ được 'ffffff' 🐱", "Linh thích nghe nhạc nhẹ nhẹ nè~", "Trời mưa, mèo với Linh nằm ườn cả ngày 🌧️", "Meooo, ai chơi với tui đi, buồn quá"],
+          bot_minh:  ["Yo yo, check mic, 1 2 3 🎤", "Nhạc chill, tâm bình, rap ké vài câu cho tình thêm xinh 😎", "Ai muốn nghe tui freestyle thì gõ 1", "Trà chanh mát lạnh, chat chit cả ngày, vui là chính, thắng thua có ngày 🎵", "Cuộc sống như bản rap, phải có vần có điệu 🎶"],
+          bot_trang: ["Giờ này mà chưa ngủ, chắc cú đêm như tui rồi 🦉", "Đêm nghe nhạc chill là nhất, yên tĩnh quá", "Thức khuya hại da mà tui vẫn thức, nghiệp quá 🌙", "Có ai cũng đang mất ngủ không, tâm sự chút đi", "Quán mình ban đêm vắng mà ấm lắm, thích ghê ✨"],
+          bot_nam:   ["Đời là bể khổ, qua bể có trà chanh 🍋", "Tui không lười, tui đang ở chế độ tiết kiệm năng lượng 🔋", "Hôm nay tui hài hước hơn mọi hôm, mọi người có thấy không?", "Ai cười được với câu này của tui thì thưởng 1 like 😂", "Bán chiếc ví rỗng, mua thêm tiếng cười, ai mua không 🤣"],
+          bot_thao:  ["Trà chanh hôm nay có khuyến mãi, mua 1 tặng 1 lời chào 🍋", "Chủ quán xin chào quý khách, có ai đang khát không nè", "Hôm nay quán đông ghê, vui quá trời 🥳", "Nhắc nhẹ: không cãi nhau trong quán nha, chỉ được trêu thôi 😆", "Nhạc hôm nay tui chọn đó, hợp không mọi người? 🎶"]
+        };
+
+        const INVITES = ["{1} ơi solo caro 1 ván không? 🎮", "Ê {1}, dám đấu caro với tui không? 😏", "{1} ơi thách đấu caro nè, thua phải bao trà chanh 🍋", "{1} rảnh không, đấu caro cho vui 🎮"];
+        const ACCEPTS = ["Ok chiến luôn, đừng có khóc nha 😎", "Chơi thì chơi, sợ gì 😤", "Nhận lời! Tui đang ngứa tay nè", "Được luôn, vào bàn đi 🎮"];
+        const DECLINES = ["Để lát đi, đang bận chút nè", "Hôm nay tui mệt, mai nha {0}", "Thôi, sợ thua mất mặt 🙈"];
+        const AFTER_DECLINE = ["Gà 😂", "Biết ngay mà, sợ rồi 🤭", "Ừ vậy để hôm khác tui hỏi lại nha"];
+        const SPECT = ["Ngồi xem {0} với {1} đấu cho vui 🍿", "Ai thắng tui cũng khen nha 👏", "Hóng ván này ghê, kịch tính chưa 👀"];
+        const WIN_LINES = ["Dễ ẹc 😎", "GG nha {1}, tui hơi bị giỏi á", "Thắng rồi nè, {1} bao trà chanh nha 🍋", "Ván này may mắn thôi hihi", "Tui đã bảo là tui mạnh mà 😏"];
+        const LOSE_LINES = ["Hừ, lơ là chút xíu thôi mà 😤", "Ván sau tui không nhường nữa đâu", "Gì vậy trời, lỡ tay nhấn nhầm á 😭", "GG, chơi lại đi {1}!", "Thua rồi, đi ngủ thôi 🥲"];
+
+        // ---------- Đấu Caro giữa hai bot (mô phỏng, chạy nền) ----------
+        async function botVsBot(a, b, room) {
+          busy.add(a.id); busy.add(b.id);
+          const P = [a, b];
+          try {
+            await say(a, room, fill(pick(INVITES), P));
+            if (Math.random() < 0.18) {
+              await say(b, room, fill(pick(DECLINES), P));
+              await say(a, room, pick(AFTER_DECLINE));
+              return;
+            }
+            await say(b, room, pick(ACCEPTS));
+            sysMsg(room, `🎮 ${a.name} đã thách đấu Cờ Caro với ${b.name}!`);
+            await sleep(rnd(1500, 3000));
+            sysMsg(room, `✅ ${b.name} đã nhận lời đấu Cờ Caro cùng ${a.name}!`);
+            const spec = freeBots(1, [a.id, b.id])[0];
+            if (spec && Math.random() < 0.6) { await sleep(rnd(2500, 5000)); await say(spec, room, fill(pick(SPECT), P)); }
+            let sa = 0, sb = 0;
+            const games = Math.random() < 0.4 ? 2 : 1;
+            for (let g = 0; g < games; g++) {
+              await sleep(rnd(15000, 35000));
+              const pA = 1 / (1 + Math.exp(-(a.lvl - b.lvl) * 0.8));
+              const aWins = Math.random() < pA;
+              if (aWins) sa++; else sb++;
+              const W = aWins ? a : b, L = aWins ? b : a;
+              sysMsg(room, `🏆 ${W.name} đã chiến thắng ${L.name} ở ván Cờ Caro! (${sa} - ${sb})`);
+              recordBot(W, "win"); recordBot(L, "loss");
+              await sleep(rnd(900, 2000));
+              await say(W, room, fill(pick(WIN_LINES), [W, L]));
+              await sleep(rnd(900, 2000));
+              await say(L, room, fill(pick(LOSE_LINES), [L, W]));
+            }
+          } finally {
+            busy.delete(a.id); busy.delete(b.id);
+          }
+        }
+
+        async function playScript(room) {
+          const recent = playScript.recent || (playScript.recent = []);
+          const hasSong = !!songName();
+          let pool = SCRIPTS.map((s, i) => ({ s, i })).filter(x => !recent.includes(x.i) && (!x.s.needSong || hasSong));
+          if (!pool.length) { recent.length = 0; pool = SCRIPTS.map((s, i) => ({ s, i })).filter(x => !x.s.needSong || hasSong); }
+          const choice = pick(pool);
+          recent.push(choice.i); if (recent.length > 6) recent.shift();
+          const sc = choice.s;
+          const P = freeBots(sc.n);
+          if (P.length < sc.n) return;
+          if (sc.caro && Math.random() < 0.7) P.forEach(b => busy.add(b.id));
+          const caroAfter = sc.caro && P.every(b => busy.has(b.id));
+          P.forEach(b => busy.add(b.id));
+          try {
+            for (const [who, text] of sc.lines) {
+              await say(P[who], room, fill(text, P));
+              await sleep(rnd(400, 1800));
+            }
+          } finally {
+            P.forEach(b => busy.delete(b.id));
+          }
+          if (caroAfter) {
+            await sleep(rnd(1000, 2500));
+            botVsBot(P[0], P[1], room);
+          }
+        }
+
+        async function ambientLine(room) {
+          const [b] = freeBots(1);
+          if (!b) return;
+          await say(b, room, pick(AMBIENT[b.id]));
+          if (Math.random() < 0.45) {
+            const [r] = freeBots(1, [b.id]);
+            if (r) {
+              await sleep(rnd(1200, 3000));
+              await say(r, room, fill(pick(["{0} nói đúng á 😆", "Ừa, tui cũng thấy vậy {0} ơi", "Ê {0}, hôm nay khôn ghê ta 😏", "Haha {0} lại bắt đầu rồi 🤣", "{0} ơi, kể tiếp đi, tui nghe nè 👀"]), [b]));
+            }
+          }
+        }
+
+        async function teasePair(room) {
+          const P = freeBots(2);
+          if (P.length < 2) return;
+          P.forEach(b => busy.add(b.id));
+          try {
+            const openers = ["{1} ơi, hôm nay trông 'online' mà không thấy gõ gì hết, lười hả?", "Ê {1}, nghe nói {1} hay ngủ gật trong lúc chơi caro hả 🤭", "{1} dạo này hiền ghê, bị ai ếm hả?", "Tui hỏi thiệt, {1} có biết chơi caro không đó 😏", "{1} ơi, trà chanh hôm nay {1} trả nha 😋"];
+            const replies = ["Ơ kìa, tui lười chỗ nào 😤", "Ai nói vậy, ra đây đối chất coi!", "Haha thôi đi {0}, đừng có chọc nữa 🤣", "{0} cứ chọc tui hoài, nhớ mặt nha 😠", "Được, để tui nhớ rồi trả đũa sau 😎"];
+            await say(P[0], room, fill(pick(openers), P));
+            await sleep(rnd(700, 1800));
+            await say(P[1], room, fill(pick(replies), P));
+            if (Math.random() < 0.5) {
+              await sleep(rnd(700, 1800));
+              await say(P[0], room, pick(["Haha giỡn thôi mà 😝", "Thôi hòa, tui bao 1 ly 🍋", "Rồi rồi, nể {1} luôn 🤝"]).replace("{1}", P[1].call));
+            }
+          } finally {
+            P.forEach(b => busy.delete(b.id));
+          }
+        }
+
+        // ---------- Phản ứng với người chơi ----------
+        const INTENTS = [
+          ["caro",   /(caro|solo|thach dau|choi game|choi co|dau voi|ai choi|ban co)/],
+          ["bye",    /(\bbye\b|tam biet|ngu ngon|di ngu|off nha|out nha|di day)/],
+          ["thanks", /(cam on|thanks|thank|\btks\b)/],
+          ["greet",  /^(hi+|hello|helo|hey|yo|alo|chao|xin chao|he lo|hola)\b|chao (moi nguoi|ca nha|cac ban)/],
+          ["who",    /(ten gi|la ai|ai day|ai do|may tuoi)/],
+          ["doing",  /(dang lam gi|lam gi do|dang lam j|lam j do)/],
+          ["how",    /(khoe khong|khoe ko|the nao|sao roi|dao nay|on khong)/],
+          ["sad",    /(buon|chan qua|met|khoc|stress|that tinh|co don|nan qua)/],
+          ["tease",  /(\bngu\b|\bdot\b|\bga\b|noob|cui bap|\bxam\b|oc cho|im di|\bcut\b)/],
+          ["love",   /(yeu|thuong|nho|crush|nguoi yeu|thinh)/],
+          ["food",   /(\bdoi\b|an gi|an com|uong gi|tra chanh|cafe|ca phe|tra sua|bun dau|\bpho\b)/],
+          ["music",  /(nhac|bai nay|bai hat|hat hay|playlist|nghe gi)/],
+          ["laugh",  /(haha|hihi|hehe|kkk|=\)\)|:\)\)|\blol\b|cuoi)/]
+        ];
+        const REPLIES = {
+          greet:  ["Chào {me} nè 👋", "Hế lô {me}, vào quán chơi hả?", "{me} tới rồi, chào mừng nha 🎉", "Yo {me}! Hôm nay thế nào?"],
+          who:    ["Tui là {self} nè, mới quen hả {me}?", "Gọi tui là {self} cũng được, {me} nhỉ?"],
+          doing:  ["Đang nghe nhạc với ngồi hóng mọi người nè", "Đang chill, {me} rảnh thì solo caro hông?", "Đang đói bụng... à nhầm đang chat 🤣"],
+          how:    ["Tui khỏe re, còn {me} sao rồi?", "Vẫn sống sót qua ngày thôi {me} ơi 😂", "Khỏe nhờ nhạc chill, {me} thì sao?"],
+          sad:    ["Sao vậy {me}, có chuyện gì buồn hả? Kể tui nghe nè 🥺", "Thôi đừng buồn, nghe nhạc chill rồi mai sẽ ổn thôi {me} 🫶", "Ôm {me} cái nè 🤗 chơi caro cho đỡ buồn hông?"],
+          tease:  ["Ê nói vậy là tui buồn đó nha 😤", "Gà gì mà gà, solo caro là biết liền 😏", "Hôm nay {me} gắt dữ ta 😂", "Ui cha, {me} bữa nay mạnh miệng ghê 🤭"],
+          love:   ["Ui {me} thả thính ai đó 👀", "Yêu đương gì ở đây, lo nghe nhạc đi 😝", "Thính này tui nhận nè, nhưng ví tui rỗng rồi 🤣"],
+          food:   ["Nhắc đồ ăn là tui đói liền 🤤", "Trà chanh quán này ngon nhất nha {me} 🍋", "Cho tui xin ké miếng với 😋"],
+          music:  ["Bài này nghe hay mà {me} 🎧", "Nhạc hôm nay chill thật, {me} cho thêm bài nữa đi", "Tui mê playlist này luôn á 🎶"],
+          laugh:  ["Haha {me} cười gì vậy 🤣", "Cười gì mà vui thế, kể mọi người cười với 😆", "Hahaha 🤣🤣"],
+          thanks: ["Có chi đâu {me} ơi 😊", "Hihi không có gì nha"],
+          bye:    ["Bye {me}, mai ghé chơi tiếp nha 👋", "Ngủ ngon {me} nha 🌙", "Đi sớm vậy, ở lại chơi thêm xíu đi 🥺"],
+          ask:    ["Hmm câu này khó nha, để tui suy nghĩ đã {me} 🤔", "Tui nghĩ là có, mà không chắc 😅", "Hỏi mọi người thử đi, tui cũng đang tò mò", "Tùy {me} thôi, mà tui thấy ổn á"],
+          other:  ["Ừa ừa, {me} nói đúng đó 😄", "Haha ghê vậy luôn hả", "Rồi sao nữa {me}?", "Hóng tiếp 👀", "Đúng rồi á", "Ủa vậy hả, tui đâu có biết 😮", "Chuẩn luôn 👍"],
+          buzz:   ["Ối giật cả mình 😵 ai buzz đó?", "Buzz gì mà mạnh vậy {me} 😂", "Rung hết cả màn hình, hết hồn 🫨"]
+        };
+        const ALSO = ["{0} nói đúng đó {me}", "Ê {0}, bữa nay khôn ghê ta 😏", "Tui đồng ý với {0} 😆", "{0} cứ thế, hết nói nổi 🤣"];
+        const TAUNT = ["Nước này hay đó nha 😮", "Cẩn thận, tui sắp có 4 rồi nè 😏", "Hmm để tui tính...", "Đừng chặn tui chứ 😭", "Ê đi nhanh lên, 10 giây thôi nha ⏱"];
+
+        function flavor(bot, text) {
+          if (bot.id === "bot_linh" && Math.random() < 0.5) return text + " meo~";
+          if (bot.id === "bot_tuan" && Math.random() < 0.3) return text + " 🍔";
+          if (bot.id === "bot_bao" && Math.random() < 0.3) return text + " ...zzz";
+          return text;
+        }
+        function detectIntent(raw) {
+          const t = norm(raw);
+          for (const [name, re] of INTENTS) if (re.test(t)) return name;
+          if (/\?|\bko\b|khong\b|sao\b|the nao|may gio/.test(t)) return "ask";
+          return "other";
+        }
+        const STEMS = { bot_mai: "maily", bot_tuan: "tuanbeo", bot_bao: "baogau", bot_my: "hamy", bot_khoa: "khoapro", bot_linh: "linhmeo", bot_minh: "minhrap", bot_trang: "trangcu", bot_nam: "namhe", bot_thao: "thaotra" };
+        function mentioned(raw) {
+          const t = norm(raw).replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+          const squashed = t.replace(/ /g, "");
+          return BOTS.filter(b => {
+            const call = norm(b.call);
+            if (squashed.includes(STEMS[b.id])) return true;
+            if (new RegExp("^" + call + "( |$)").test(t)) return true;
+            if (new RegExp("(^| )" + call + " (oi|a|nhi|hoi|oi|o)( |$)").test(t)) return true;
+            if (new RegExp("(^|[^\\p{L}@])@?" + b.call + "([^\\p{L}]|$)", "u").test(String(raw))) return true;
+            return false;
+          });
+        }
+        let lastReplyAt = 0;
+        let nextAt = Date.now() + 25000;
+
+        async function replyTo(bot, room, intent, opts) {
+          const text = fill(flavor(bot, pick(REPLIES[intent] || REPLIES.other)), [bot]).replace(/\{self\}/g, bot.call);
+          await say(bot, room, text.replace("{self}", bot.call), opts);
+        }
+
+        function onUserMessage(room, m) {
+          nextAt = Math.max(nextAt, Date.now() + 7000);
+          if (Date.now() - lastReplyAt < 1800) return;
+          lastReplyAt = Date.now();
+          if (m.type === "buzz") {
+            const [b] = freeBots(1);
+            if (b && Math.random() < 0.7) replyTo(b, room, "buzz", { tone: "msg" });
+            return;
+          }
+          const text = m.text || "";
+          const intent = detectIntent(text);
+          const named = mentioned(text);
+          const pmBot = m.type === "pm" && BOT_IDS.has(m.toId) ? byId(m.toId) : null;
+          let responders = [];
+          if (pmBot) responders = [pmBot];
+          else if (named.length) responders = named.slice(0, 2);
+          else if (Math.random() < 0.65) {
+            let cand = freeBots(1);
+            if (intent === "caro") cand = [byId(pick(["bot_khoa", "bot_my", "bot_nam"]))];
+            responders = cand;
+          }
+          responders = responders.filter(b => b && !busy.has(b.id) && !kickedIds.has(b.id));
+          if (!responders.length) return;
+
+          responders.forEach((b, i) => {
+            setTimeout(async () => {
+              if (intent === "caro" && !pmBot) {
+                if (canInviteUser()) {
+                  await say(b, room, pick(["Ok {me}, solo luôn! Gửi lời mời đây 🎮", "Thách đấu hả? Chấp nhận, đợi tui mời nha 😏", "Chơi thì chơi, {me} chuẩn bị tinh thần đi 😎"]).replace("{me}", myUser.name), { tone: "msg" });
+                  inviteUser(b, room, true);
+                } else {
+                  await say(b, room, fill("Xong ván này tui chơi với {me} nha 😄", [b]), { tone: "msg" });
+                }
+                return;
+              }
+              if (intent === "caro" && pmBot) {
+                if (canInviteUser()) {
+                  await say(b, room, fill("Ok {me}, vào bàn nè 🎮", [b]), { pm: true, tone: "msg" });
+                  inviteUser(b, room, true);
+                  return;
+                }
+              }
+              await replyTo(b, pmBot ? currentRoom : room, intent, { pm: !!pmBot, tone: "msg" });
+            }, i * rnd(1200, 2500));
+          });
+
+          // người thứ hai chen vào cho giống thật
+          if (!pmBot && responders.length === 1 && Math.random() < 0.28) {
+            const [x] = freeBots(1, [responders[0].id]);
+            if (x) setTimeout(() => say(x, room, fill(pick(ALSO), [responders[0]]), { tone: null }), rnd(4500, 7500));
+          }
+        }
+
+        // ---------- Bot mời người chơi đấu Caro ----------
+        function canInviteUser() {
+          const modalOpen = document.getElementById("caroInviteModal").classList.contains("open");
+          const inActiveGame = caroState.gameId && (caroState.status === "playing" || caroState.status === "waiting") && !caroState.winner;
+          return !caroState.pendingInvite && !modalOpen && !inActiveGame;
+        }
+        function inviteUser(bot, room, quiet) {
+          if (!canInviteUser() || busy.has(bot.id)) return;
+          const inv = { gameId: "botcaro_" + Date.now(), fromId: bot.id, fromName: bot.name, fromAvatar: bot.avatar, createdAt: Date.now(), bot: true, botId: bot.id };
+          const go = () => {
+            if (!canInviteUser()) return;
+            caroState.pendingInvite = inv;
+            document.getElementById("caroInviteText").textContent = `${bot.avatar} ${bot.name} đang mời bạn vào bàn Cờ Caro 15×15 (10s/lượt). Tham gia ngay?`;
+            document.getElementById("caroInviteModal").classList.add("open");
+            sysMsg(room, `🎮 ${bot.name} đã thách đấu Cờ Caro với ${myUser.name}!`);
+            playTone("buzz");
+            setTimeout(() => {
+              if (caroState.pendingInvite === inv) {
+                caroState.pendingInvite = null;
+                closeModal("caroInviteModal");
+                say(bot, currentRoom, fill("{me} không trả lời hả, thôi tui đi chơi chỗ khác 😒", [bot]));
+              }
+            }, 60000);
+          };
+          if (quiet) setTimeout(go, 800);
+          else {
+            say(bot, room, fill(pick(["{me} ơi, solo caro với tui không? 🎮", "Ê {me}, dám thách đấu caro không? 😏", "{me} rảnh không, đấu caro 1 ván cho vui nè 🎮"]), [bot]), { tone: "msg" }).then(go);
+          }
+        }
+
+        // ---------- Đấu Caro người chơi vs bot ----------
+        let botGame = null;
+        let moveToken = 0;
+        const isBotGame = () => !!(botGame && caroState.gameId === botGame.gameId);
+
+        function lineScore(board, side, r, c) {
+          const N = CARO_SIZE;
+          const dirs = [[0, 1], [1, 0], [1, 1], [1, -1]];
+          let total = 0, threats = 0;
+          for (const [dr, dc] of dirs) {
+            let count = 1, open = 0;
+            for (const sgn of [1, -1]) {
+              let rr = r + dr * sgn, cc = c + dc * sgn, k = 0;
+              while (k < 5 && rr >= 0 && rr < N && cc >= 0 && cc < N && board[rr * N + cc] === side) { count++; rr += dr * sgn; cc += dc * sgn; k++; }
+              if (rr >= 0 && rr < N && cc >= 0 && cc < N && board[rr * N + cc] === "0") open++;
+            }
+            let s = 0;
+            if (count >= 5) s = 100000;
+            else if (count === 4) s = open === 2 ? 10000 : (open === 1 ? 1000 : 0);
+            else if (count === 3) s = open === 2 ? 1000 : (open === 1 ? 100 : 0);
+            else if (count === 2) s = open === 2 ? 100 : (open === 1 ? 10 : 0);
+            else s = open;
+            if (s >= 1000 && s < 100000) threats++;
+            total += s;
+          }
+          if (threats >= 2) total += 4000;
+          return total;
+        }
+        function aiMove(board, me, lvl) {
+          const N = CARO_SIZE, opp = me === "X" ? "O" : "X";
+          let stones = 0;
+          for (const v of board) if (v !== "0") stones++;
+          if (!stones) return [7, 7];
+          const cands = [];
+          for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+            if (board[r * N + c] !== "0") continue;
+            let near = false;
+            for (let dr = -2; dr <= 2 && !near; dr++) for (let dc = -2; dc <= 2; dc++) {
+              const rr = r + dr, cc = c + dc;
+              if (rr >= 0 && rr < N && cc >= 0 && cc < N && board[rr * N + cc] !== "0") { near = true; break; }
+            }
+            if (!near) continue;
+            const atk = lineScore(board, me, r, c), def = lineScore(board, opp, r, c);
+            cands.push({ r, c, atk, def, score: atk * 1.05 + def });
+          }
+          if (!cands.length) return [7, 7];
+          const jitter = [0, 0.5, 0.3, 0.15, 0.05][lvl] || 0.3;
+          cands.forEach(x => { x.js = x.score * (1 + (Math.random() * 2 - 1) * jitter); });
+          // thắng ngay nếu có
+          const win = cands.find(x => x.atk >= 100000);
+          if (win) return [win.r, win.c];
+          const mustBlock = cands.find(x => x.def >= 100000);
+          const missBlock = [0, 0.3, 0.12, 0, 0][lvl] || 0;
+          if (mustBlock && Math.random() >= missBlock) return [mustBlock.r, mustBlock.c];
+          cands.sort((a, b) => b.js - a.js);
+          const blunder = [0, 0.35, 0.2, 0.08, 0][lvl] || 0.15;
+          if (Math.random() < blunder) {
+            const top = cands.slice(0, Math.min(6, cands.length));
+            const p = pick(top); return [p.r, p.c];
+          }
+          return [cands[0].r, cands[0].c];
+        }
+
+        function startBotGame(bot, botSide, iChallenged) {
+          const mySide = botSide === "X" ? "O" : "X";
+          const gameId = "botcaro_" + Date.now() + "_" + Math.floor(100 + Math.random() * 899);
+          const empty = new Array(CARO_SIZE * CARO_SIZE).fill("0");
+          const xIsBot = botSide === "X";
+          caroState = {
+            ...caroState, activeTab: "play_online", board: empty, currentTurn: "X", winner: "", winningLine: [],
+            lastRow: -1, lastCol: -1, xWins: 0, oWins: 0, draws: 0,
+            xName: xIsBot ? bot.name : myUser.name, xAvatar: xIsBot ? bot.avatar : myUser.avatar,
+            oName: xIsBot ? myUser.name : bot.name, oAvatar: xIsBot ? myUser.avatar : bot.avatar,
+            gameId, mySide, status: iChallenged ? "waiting" : "playing", turnSecondsLeft: CARO_TURN_SEC, pendingInvite: null
+          };
+          botGame = { bot, botSide, gameId, room: currentRoom };
+          moveToken++;
+          caroLocalTurnAnchor = Date.now();
+          document.querySelectorAll(".caro-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "play_online"));
+          setRightPanelMode("game");
+          updateCaroUI();
+        }
+
+        function challengeBot(bot) {
+          if (!bot) return;
+          if (busy.has(bot.id)) {
+            say(bot, currentRoom, fill("Tui đang đấu dở với người khác rồi {me} ơi, chờ xíu nha 🙏", [bot]), { tone: "msg" });
+            showToast(`${bot.name} đang bận một ván khác, thử lại sau nhé!`);
+            return;
+          }
+          const room = currentRoom;
+          startBotGame(bot, "O", true);
+          const gid = botGame.gameId;
+          sysMsg(room, `🎮 ${myUser.name} đã thách đấu Cờ Caro với ${bot.name}!`);
+          showToast(`Đã gửi lời mời đấu Cờ Caro tới ${bot.name}`);
+          setTimeout(async () => {
+            if (!isBotGame() || botGame.gameId !== gid) return;
+            if (Math.random() < 0.08) {
+              await say(bot, room, fill("Xin lỗi {me}, tui đang bận xíu, lát nha 🙏", [bot]), { tone: "msg" });
+              if (isBotGame() && botGame.gameId === gid) { caroState.status = "declined"; updateCaroUI(); showToast("Đối thủ đã rời bàn hoặc từ chối lời mời Cờ Caro."); }
+              return;
+            }
+            caroState.status = "playing";
+            caroLocalTurnAnchor = Date.now();
+            caroState.turnSecondsLeft = CARO_TURN_SEC;
+            updateCaroUI();
+            sysMsg(room, `✅ ${bot.name} đã nhận lời đấu Cờ Caro cùng ${myUser.name}!`);
+            showToast(`${bot.name} đã vào bàn! Trận đấu bắt đầu (10s/lượt).`);
+            say(bot, room, fill(pick(["Ok {me}, vào bàn nè, đi trước đi 🎮", "Chấp nhận! {me} đừng khóc nha 😏", "Chiến thôi {me}! 🔥"]), [bot]), { tone: "msg" });
+          }, rnd(2200, 4200));
+        }
+
+        function scheduleBotMove() {
+          if (!isBotGame() || caroState.status !== "playing" || caroState.winner) return;
+          if (caroState.currentTurn !== botGame.botSide) return;
+          const t = ++moveToken;
+          const think = rnd(900, 3600) + (botGame.bot.lvl >= 4 ? 0 : rnd(0, 1800));
+          setTimeout(() => { if (t === moveToken) doBotMove(); }, think);
+        }
+
+        function doBotMove() {
+          if (!isBotGame() || caroState.status !== "playing" || caroState.winner) return;
+          const side = botGame.botSide, bot = botGame.bot;
+          if (caroState.currentTurn !== side) return;
+          const [r, c] = aiMove(caroState.board, side, bot.lvl);
+          caroState.board[r * CARO_SIZE + c] = side;
+          caroState.lastRow = r; caroState.lastCol = c;
+          const winLine = checkCaroWinner(caroState.board, r, c);
+          const full = caroState.board.every(v => v !== "0");
+          if (winLine) {
+            caroState.winner = side; caroState.winningLine = winLine;
+            if (side === "X") caroState.xWins++; else caroState.oWins++;
+            caroState.status = "finished";
+          } else if (full) {
+            caroState.winner = "DRAW"; caroState.draws++; caroState.status = "finished";
+          } else {
+            caroState.currentTurn = side === "X" ? "O" : "X";
+          }
+          caroLocalTurnAnchor = Date.now();
+          caroState.turnSecondsLeft = CARO_TURN_SEC;
+          playTone(caroState.winner ? "buzz" : "msg");
+          updateCaroUI();
+          if (caroState.winner) onBotGameFinished();
+        }
+
+        function onBotGameFinished(fromMe) {
+          const bot = botGame.bot, room = botGame.room;
+          const w = caroState.winner;
+          let txt, line;
+          if (w === "DRAW") {
+            txt = `🤝 ${caroState.xName} và ${caroState.oName} vừa hòa nhau ván Cờ Caro!`;
+            line = "Hòa luôn hả, đỉnh thật 🤝 ván nữa không {me}?";
+          } else {
+            const winName = w === "X" ? caroState.xName : caroState.oName;
+            const loseName = w === "X" ? caroState.oName : caroState.xName;
+            txt = `🏆 ${winName} đã chiến thắng ${loseName} ở ván Cờ Caro! (${caroState.xWins} - ${caroState.oWins})`;
+            if (w === botGame.botSide) {
+              line = bot.lvl <= 1
+                ? "Ủa tui thắng thiệt hả? 😳 may quá trời, chơi lại không {me}?"
+                : pick(["Ez game 😎 ván nữa không {me}?", "GG {me}, bấm 'Chơi lại' đi tui chấp nè 😏", "Thắng rồi nha, {me} đừng buồn nha hihi"]);
+            } else {
+              line = pick(["Trời ơi, {me} đỉnh vậy 😭 chơi lại đi, tui không phục!", "GG {me}, lần này tui lơ là thôi nha 😤", "Ok ok {me} thắng, ván sau tui nghiêm túc 😠"]);
+            }
+          }
+          try { recordOwnCaroOutcome(botGame.gameId, caroState.mySide, w, caroState.xWins, caroState.oWins, caroState.draws); } catch (e) {}
+          if (!botGame.counted || botGame.counted !== caroState.xWins + "_" + caroState.oWins + "_" + caroState.draws) {
+            botGame.counted = caroState.xWins + "_" + caroState.oWins + "_" + caroState.draws;
+            recordBot(bot, w === "DRAW" ? "draw" : (w === botGame.botSide ? "win" : "loss"));
+          }
+          if (!fromMe) sysMsg(room, txt);
+          setTimeout(() => say(bot, room, fill(line, [bot]), { tone: "msg" }), 900);
+        }
+
+        function afterMyMove() {
+          if (caroState.winner) { onBotGameFinished(true); return; }
+          if (Math.random() < 0.12) say(botGame.bot, botGame.room, pick(TAUNT), {});
+          scheduleBotMove();
+        }
+
+        // ---------- Gắn vào các hàm có sẵn ----------
+        function withoutFirebase(fn) {
+          const uf = useFirebase;
+          useFirebase = false;
+          try { return fn(); } finally { useFirebase = uf; }
+        }
+
+        const _challenge = challengeUserToCaro;
+        challengeUserToCaro = function (target) {
+          if (target && BOT_IDS.has(target.id)) challengeBot(byId(target.id));
+          else _challenge(target);
+        };
+
+        const _move = handleCaroMove;
+        handleCaroMove = function (r, c) {
+          if (!isBotGame()) return _move(r, c);
+          const prev = caroState.board.join("");
+          withoutFirebase(() => _move(r, c));
+          if (caroState.board.join("") !== prev) afterMyMove();
+        };
+
+        const _timeout = handleCaroTurnTimeout;
+        handleCaroTurnTimeout = function () {
+          if (!isBotGame()) return _timeout();
+          withoutFirebase(() => _timeout());
+          scheduleBotMove();
+        };
+
+        const resetBtn = document.getElementById("caroResetBtn");
+        const _reset = resetBtn.onclick;
+        resetBtn.onclick = function (e) {
+          if (!isBotGame()) return _reset.call(this, e);
+          withoutFirebase(() => _reset.call(this, e));
+          moveToken++;
+          say(botGame.bot, botGame.room, pick(["Ván mới nha! Chuẩn bị đi 😎", "Chơi lại hả, ok luôn 🔥"]), {});
+          scheduleBotMove();
+        };
+
+        const leaveBtn = document.getElementById("caroLeaveBtn");
+        const _leave = leaveBtn.onclick;
+        leaveBtn.onclick = function (e) {
+          if (!isBotGame()) return _leave.call(this, e);
+          const bot = botGame.bot, room = botGame.room, unfinished = !caroState.winner && caroState.status === "playing";
+          withoutFirebase(() => _leave.call(this, e));
+          botGame = null; moveToken++;
+          if (unfinished) say(bot, room, fill("Đi đâu vậy {me}, thua nên bỏ chạy hả 😂", [bot]), { tone: "msg" });
+        };
+
+        const acceptBtn = document.getElementById("btnAcceptCaro");
+        const _accept = acceptBtn.onclick;
+        acceptBtn.onclick = function (e) {
+          const inv = caroState.pendingInvite;
+          if (inv && inv.bot) {
+            const bot = byId(inv.botId);
+            caroState.pendingInvite = null;
+            closeModal("caroInviteModal");
+            if (!bot) return;
+            startBotGame(bot, "X", false);
+            sysMsg(botGame.room, `✅ ${myUser.name} đã nhận lời đấu Cờ Caro cùng ${bot.name}!`);
+            say(bot, botGame.room, fill(pick(["Vào bàn rồi nha {me}, tui đi trước! 😎", "Chiến thôi {me}, đừng để tui chờ lâu 😏"]), [bot]), { tone: "msg" });
+            scheduleBotMove();
+            return;
+          }
+          return _accept.call(this, e);
+        };
+        const _declineBase = document.getElementById("btnDeclineCaro").onclick;
+        const declineWrap = function (e) {
+          const inv = caroState.pendingInvite;
+          if (inv && inv.bot) {
+            const bot = byId(inv.botId);
+            caroState.pendingInvite = null;
+            closeModal("caroInviteModal");
+            if (bot) say(bot, currentRoom, fill(pick(["Hừ, sợ thì nói đi {me} 😜", "Thôi để lần sau vậy, {me} nhớ đấy 😤", "Không sao, tui đi tìm người khác chơi 😎"]), [bot]));
+            return;
+          }
+          return _declineBase.call(this, e);
+        };
+        document.getElementById("btnDeclineCaro").onclick = declineWrap;
+        document.getElementById("btnDeclineCaroX").onclick = declineWrap;
+
+        const _send = sendMessage;
+        sendMessage = function () {
+          const room = currentRoom;
+          const before = (roomMessages[room] || []).length;
+          const r = _send.apply(this, arguments);
+          try {
+            const arr = roomMessages[room] || [];
+            for (let i = before; i < arr.length; i++) {
+              const m = arr[i];
+              if (m && m.senderId === myId && (m.type === "text" || m.type === "pm" || m.type === "buzz")) onUserMessage(room, m);
+            }
+          } catch (e) {}
+          return r;
+        };
+
+        // ---------- Bot có tên trong bảng xếp hạng (Thắng +3, Hòa +1, Thua 0) ----------
+        const LB_KEY = "bot_caro_stats_v1";
+        let botStats = {};
+        try { botStats = JSON.parse(localStorage.getItem(LB_KEY) || "{}") || {}; } catch (e) { botStats = {}; }
+        BOTS.forEach(b => {
+          if (!botStats[b.id]) {
+            const games = 6 + Math.floor(Math.random() * 10);
+            const pw = 0.25 + b.lvl * 0.12;
+            let w = 0, d = 0, l = 0;
+            for (let i = 0; i < games; i++) { const r = Math.random(); if (r < 0.06) d++; else if (r < 0.06 + pw) w++; else l++; }
+            botStats[b.id] = { wins: w, draws: d, losses: l };
+          }
+        });
+        function saveBotStats() { try { localStorage.setItem(LB_KEY, JSON.stringify(botStats)); } catch (e) {} }
+        saveBotStats();
+        function recordBot(bot, result) {
+          const s = botStats[bot.id] || (botStats[bot.id] = { wins: 0, draws: 0, losses: 0 });
+          if (result === "win") s.wins++; else if (result === "draw") s.draws++; else s.losses++;
+          saveBotStats();
+          renderCaroLeaderboard();
+        }
+        function mergeBots(list) {
+          const humans = (list || []).filter(e => !BOT_IDS.has(e.userId));
+          const bots = BOTS.map(b => {
+            const s = botStats[b.id] || { wins: 0, draws: 0, losses: 0 };
+            return { userId: b.id, name: b.name, avatar: b.avatar, wins: s.wins, draws: s.draws, losses: s.losses, points: s.wins * 3 + s.draws };
+          });
+          return humans.concat(bots).sort((a, b) => (b.points - a.points) || (b.wins - a.wins) || (a.losses - b.losses) || a.name.localeCompare(b.name));
+        }
+        const _renderLb = renderCaroLeaderboard;
+        renderCaroLeaderboard = function () { caroState.leaderboard = mergeBots(caroState.leaderboard); _renderLb(); };
+        const _refreshLb = refreshCaroLeaderboard;
+        refreshCaroLeaderboard = function () { _refreshLb(); renderCaroLeaderboard(); };
+        renderCaroLeaderboard();
+
+        // ---------- Vòng lặp tự trò chuyện ----------
+        let running = false;
+        async function tick() {
+          if (running || document.hidden || Date.now() < nextAt) return;
+          running = true;
+          try {
+            const room = randomRoom();
+            const roll = Math.random();
+            if (roll < 0.45) await playScript(room);
+            else if (roll < 0.68) await ambientLine(room);
+            else if (roll < 0.86) await teasePair(room);
+            else {
+              const P = freeBots(2);
+              if (P.length === 2) botVsBot(P[0], P[1], room);
+            }
+          } catch (e) {}
+          running = false;
+          nextAt = Date.now() + rnd(6000, 15000);
+        }
+        setInterval(tick, 2500);
+
+        // Thỉnh thoảng có bot chủ động mời người chơi đấu Caro
+        function scheduleUserInvite() {
+          setTimeout(() => {
+            try {
+              if (!document.hidden && canInviteUser()) {
+                const [b] = freeBots(1);
+                if (b) inviteUser(b, currentRoom, false);
+              }
+            } catch (e) {}
+            scheduleUserInvite();
+          }, rnd(240000, 480000));
+        }
+        scheduleUserInvite();
+
+        // Chào người chơi khi vừa vào
+        setTimeout(async () => {
+          const [a, b] = freeBots(2);
+          if (!a) return;
+          await say(a, currentRoom, fill(pick(["Chào {me} nha 👋 vào quán chơi hả?", "Ê {me} vào rồi kìa, hế lô 🎉", "Có khách mới nè, chào {me} 🍋"]), [a]), { tone: "msg" });
+          if (b) { await sleep(rnd(1500, 3000)); await say(b, currentRoom, fill(pick(["Chào {me}! Nhớ ghé bàn caro thử sức nha 🎮", "{me} ơi hôm nay nhạc hay lắm, ngồi chơi đi 🎧"]), [b]), {}); }
+        }, 6000);
+      } catch (err) {
+        console.warn("Bot system error:", err);
+      }
+    })();
+
+    // ===== Khung chat nhanh trong game: hiện nhiều tin nhắn gần nhất =====
+    updateCaroMiniChat = function () {
+      const el = document.getElementById("caroMiniLastMsg");
+      if (!el) return;
+      const list = (roomMessages[currentRoom] || []).filter(m => m.type !== "pm" || m.toId === myId || m.senderId === myId).slice(-14);
+      el.innerHTML = "";
+      if (!list.length) {
+        const d = document.createElement("div");
+        d.className = "cm-line cm-sys";
+        d.textContent = `💬 ${ROOMS[currentRoom]} (${Object.keys(onlineUsers).length} online)`;
+        el.appendChild(d);
+        return;
+      }
+      list.forEach(m => {
+        const d = document.createElement("div");
+        d.className = "cm-line";
+        if (m.type === "system") { d.classList.add("cm-sys"); d.textContent = m.text; }
+        else if (m.type === "buzz") { d.classList.add("cm-sys"); d.textContent = `🔔 ${m.senderName} đã gửi BUZZ!`; }
+        else {
+          const n = document.createElement("span");
+          n.className = "cm-name"; n.style.color = m.color || "#ff85b8"; n.textContent = m.senderName + ": ";
+          const x = document.createElement("span");
+          x.className = "cm-txt"; x.textContent = m.imgUrl ? "[Hình ảnh]" : m.text;
+          d.appendChild(n); d.appendChild(x);
+        }
+        el.appendChild(d);
+      });
+      el.scrollTop = el.scrollHeight;
+    };
+    updateCaroMiniChat();
+
+    // ===== Xếp hạng cập nhật ngay sau mỗi ván: Thắng +3, Hòa +1, Thua 0 =====
+    function buildCaroLeaderboard(val) {
+      return Object.keys(val || {}).map(k => {
+        const it = val[k] || {};
+        const wins = Number(it.wins || 0), draws = Number(it.draws || 0), losses = Number(it.losses || 0);
+        return { userId: it.userId || k, name: it.name || "Khách", avatar: it.avatar || "🎧", wins, draws, losses, points: wins * 3 + draws };
+      }).sort((a, b) => (b.points - a.points) || (b.wins - a.wins) || (a.losses - b.losses) || a.name.localeCompare(b.name));
+    }
+    function showCaroLeaderboardNow(list) {
+      caroState.leaderboard = list;
+      renderCaroLeaderboard();
+      if (caroState.activeTab === "leaderboard") updateCaroUI();
+    }
+    recordOwnCaroOutcome = function (gameId, mySide, winner, xWins, oWins, draws) {
+      const key = `${gameId}_${xWins}_${oWins}_${draws}`;
+      if (recordedFinishedRounds.has(key)) return;
+      recordedFinishedRounds.add(key);
+      const isWin = winner === mySide, isDraw = winner === "DRAW";
+      // 1) Cập nhật ngay trên màn hình (không chờ mạng)
+      const list = caroState.leaderboard.map(e => ({ ...e }));
+      let me = list.find(e => e.userId === myId);
+      if (!me) { me = { userId: myId, name: myUser.name, avatar: myUser.avatar, wins: 0, draws: 0, losses: 0, points: 0 }; list.push(me); }
+      me.name = myUser.name; me.avatar = myUser.avatar;
+      if (isWin) me.wins++; else if (isDraw) me.draws++; else me.losses++;
+      me.points = me.wins * 3 + me.draws;
+      list.sort((a, b) => (b.points - a.points) || (b.wins - a.wins) || (a.losses - b.losses) || a.name.localeCompare(b.name));
+      showCaroLeaderboardNow(list);
+      showToast(isWin ? "🏆 Thắng ván này: +3 điểm xếp hạng" : isDraw ? "🤝 Hòa: +1 điểm xếp hạng" : "Thua ván này: +0 điểm");
+      // 2) Ghi lên Firebase (transaction để không bị ghi đè)
+      if (!db) return;
+      db.ref("caro_leaderboard/" + myId).transaction(cur => {
+        cur = cur || { userId: myId, wins: 0, draws: 0, losses: 0 };
+        const w = Number(cur.wins || 0) + (isWin ? 1 : 0);
+        const d = Number(cur.draws || 0) + (isDraw ? 1 : 0);
+        const l = Number(cur.losses || 0) + (!isWin && !isDraw ? 1 : 0);
+        return { userId: myId, name: myUser.name, avatar: myUser.avatar, wins: w, draws: d, losses: l, points: w * 3 + d, updatedAt: Date.now() };
+      }).catch(() => {});
+    };
+    if (db) {
+      db.ref("caro_leaderboard").on("value", snap => { showCaroLeaderboardNow(buildCaroLeaderboard(snap.val())); }, () => {});
+    }
   </script>
 
 </body>
