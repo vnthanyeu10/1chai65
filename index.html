@@ -462,7 +462,7 @@
   <script src="https://w.soundcloud.com/player/api.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script>
     const thumbColors = [
       "linear-gradient(135deg,#ff2e88,#7928ca)",
@@ -1150,15 +1150,23 @@
       if (!onlineUsers[myId]) onlineUsers[myId] = { ...myUser, lastSeen: now };
     }
 
-    if (typeof firebase !== "undefined" && FIREBASE_CONFIG.databaseURL && FIREBASE_CONFIG.databaseURL.trim() !== "") {
-      try {
-        const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
-        db = app.database();
-        useFirebase = true;
-      } catch (e) {
-        console.warn("Firebase fallback:", e);
-      }
+  
+        if (typeof firebase !== "undefined" && FIREBASE_CONFIG.databaseURL && FIREBASE_CONFIG.databaseURL.trim() !== "") {
+  try {
+    const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
+    db = app.database();
+    if (firebase.auth) {
+      firebase.auth().signInAnonymously().catch((err) => {
+        console.warn("Firebase Auth fallback:", err);
+      });
     }
+    useFirebase = true;
+  } catch (e) {
+    console.warn("Firebase fallback:", e);
+  }
+}
+
+
 
     function playTone(type) {
       if (!document.getElementById("chkSound").checked) return;
