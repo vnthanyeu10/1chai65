@@ -2285,17 +2285,40 @@
             .replace(/\{me\}/g, () => myUser.name)
             .replace(/\{song\}/g, songName() || "bài này");
         }
-        async function say(bot, room, text, opts) {
-          opts = opts || {};
-          await sleep(Math.min(4200, 500 + text.length * 55 + rnd(0, 700)));
-          if (kickedIds.has(bot.id) || mutedIds.has(bot.id)) return;
-          const data = {
-            id: uid() + "_" + bot.id, type: opts.pm ? "pm" : "text", senderId: bot.id, senderName: bot.name, role: "user",
-            text, color: bot.color, bold: false, italic: false, underline: false, ts: Date.now()
-          };
-          if (opts.pm) { data.toId = myId; data.toName = myUser.name; }
-          deliver(room, data, opts.tone || null);
-        }
+        
+          async function say(bot, room, text, opts) {
+  opts = opts || {};
+  await sleep(Math.min(4200, 500 + text.length * 55 + rnd(0, 700)));
+  if (kickedIds.has(bot.id) || mutedIds.has(bot.id)) return;
+  const data = {
+    id: uid() + "_" + bot.id,
+    type: opts.pm ? "pm" : "text",
+    senderId: bot.id,
+    senderName: bot.name,
+    room: room,
+    text: text,
+    color: bot.color,
+    bold: false,
+    italic: false,
+    underline: false,
+    ts: Date.now()
+  };
+  if (opts.pm) {
+    data.toId = myId;
+    data.toName = myUser.name;
+    deliver(room, data, opts.tone || null);
+    return;
+  }
+  if (useFirebase && db) {
+    const isBot = (id) => typeof BOT_IDS !== "undefined" && BOT_IDS.has(id);
+    const realIds = Object.keys(onlineUsers).filter(id => id && !isBot(id)).sort();
+    if (realIds.length > 0 && realIds[0] !== myId) return;
+    db.ref("meebo_rooms/" + room + "/messages").push(data).catch(() => {});
+  } else {
+    deliver(room, data, opts.tone || null);
+  }
+}
+
         function randomRoom() {
           if (Math.random() < 0.75) return currentRoom;
           return pick(Object.keys(ROOMS));
