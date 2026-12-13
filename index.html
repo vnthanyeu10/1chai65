@@ -1542,9 +1542,19 @@
       document.getElementById("profileModal").classList.add("open");
     };
     document.getElementById("btnSaveProfile").onclick = () => {
-      const newNick = document.getElementById("inpNick").value.trim();
-      if (newNick) myUser.name = newNick;
-      myUser.status = document.getElementById("inpStatus").value.trim();
+  const newNick = document.getElementById("inpNick").value.trim();
+  if (newNick) {
+    const isDuplicate = Object.values(onlineUsers).some(
+      (u) => u && u.id !== myId && u.name && u.name.trim().toLowerCase() === newNick.toLowerCase()
+    );
+    if (isDuplicate) {
+      alert("Tên này đang có người dùng rồi, bạn vui lòng chọn tên khác nhé!");
+      return;
+    }
+    myUser.name = newNick;
+  }
+    myUser.status = document.getElementById("inpStatus").value.trim();
+
       myUser.avatar = document.getElementById("inpAvatar").value;
       localStorage.setItem("meebo_nick", myUser.name);
       localStorage.setItem("meebo_status", myUser.status);
